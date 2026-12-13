@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (window.pharaohUpdateDestinationLanguage) {
       window.pharaohUpdateDestinationLanguage();
+      
     }
   }
 
