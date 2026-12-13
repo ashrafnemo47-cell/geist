@@ -1,2291 +1,1345 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
-  <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <head>
-    <meta charset="utf-8" />
-    <script>
-(function () {
-    const hasSavedLanguage = document.cookie
-        .split(";")
-        .some(cookie => cookie.trim().startsWith("googtrans="));
 
-    if (!hasSavedLanguage) {
-        document.cookie = "googtrans=/ar/en; path=/";
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06132c">
+
+  <title>PHARAOH EGYPT | Discover Egypt - Private Tours & Transportation</title>
+
+  <meta name="description" content="Discover Egypt with PHARAOH EGYPT. Book private tours, airport transfers and comfortable transportation in Luxor, Aswan, Cairo, Hurghada, Marsa Alam and Abu Simbel.">
+  <meta name="author" content="PHARAOH EGYPT">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="keywords" content="PHARAOH EGYPT, Egypt tours, Egypt travel, private tours Egypt, Luxor tours, Aswan tours, Cairo tours, Hurghada transfers, private transportation Egypt">
+
+  <link rel="canonical" href="https://ashrafnemo47-cell.github.io/geist/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PHARAOH EGYPT">
+  <meta property="og:title" content="PHARAOH EGYPT | Discover Egypt">
+  <meta property="og:description" content="Discover the wonders of Egypt with PHARAOH EGYPT. Private tours, comfortable transportation and unforgettable experiences.">
+  <meta property="og:url" content="https://ashrafnemo47-cell.github.io/geist/">
+  <meta property="og:image" content="https://ashrafnemo47-cell.github.io/geist/images/og-image.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PHARAOH EGYPT | Discover Egypt">
+  <meta name="twitter:description" content="Explore Egypt with private tours and professional transportation services.">
+  <meta name="twitter:image" content="https://ashrafnemo47-cell.github.io/geist/images/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stylee.css">
+
+  <!-- Three.js -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     }
-})();
-</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#06132c" />
-    <meta
-      name="description"
-      content="PHARAOH EGYPT - رحلات سياحية ونقل خاص في مصر. احجز رحلتك بسهولة."
-    />
+  }
+  </script>
 
-    <title>PHARAOH EGYPT | Discover Egypt</title>
+</head>
 
+<body>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- INTRO -->
+  <div id="pharaohIntro">
+    <div class="intro-fire"></div>
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <div class="intro-content">
+      <div class="pharaoh-letters">
+        <span>P</span><span>H</span><span>A</span>
+        <span>R</span><span>A</span><span>O</span><span>H</span>
+      </div>
 
-    <link rel="stylesheet" href="style.css" />
-
-    <!-- Three.js Import Map -->
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-        }
-      }
-    </script>
-
-    <style>
-      svg.VIpgJd-ZVi9od-aZ2wEe {
-        display: none !important;
-      }
-
-      .language-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        direction: ltr;
-        z-index: 99999;
-      }
-
-      #google_translate_element {
-        display: inline-flex;
-        align-items: center;
-      }
-
-      #google_translate_element select {
-        background: #06132c;
-        color: #e9b743;
-        border: 1px solid #e9b743;
-        border-radius: 10px;
-        padding: 9px 12px;
-        font-family: Arial, sans-serif;
-        font-size: 13px;
-        max-width: 180px;
-        cursor: pointer;
-        outline: none;
-      }
-
-      .goog-te-gadget {
-        color: transparent !important;
-        font-size: 0 !important;
-      }
-
-      .goog-te-gadget select {
-        font-size: 13px !important;
-      }
-
-      .goog-te-banner-frame {
-        display: none !important;
-      }
-
-      body {
-        top: 0 !important;
-      }
-
-      .skip-intro {
-        position: absolute;
-        bottom: 25px;
-        right: 25px;
-        z-index: 1000000;
-        background: rgba(6, 19, 44, 0.85);
-        color: #e9b743;
-        border: 1px solid #e9b743;
-        border-radius: 30px;
-        padding: 10px 22px;
-        cursor: pointer;
-        font-family: inherit;
-      }
-
-      .booking-contact-options {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 20px 0;
-      }
-
-      .booking-contact-btn {
-        padding: 12px 22px;
-        border: 1px solid #d9ad4a;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #142944, #071326);
-        color: #fff;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.3s ease;
-      }
-
-      .booking-contact-btn:hover {
-        background: #d9ad4a;
-        color: #071326;
-        transform: translateY(-3px);
-        box-shadow: 0 7px 20px #d9ad4a44;
-      }
-
-      .datetime-widget {
-        position: fixed;
-        top: 115px;
-        left: 18px;
-        z-index: 900;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        transition: 0.35s ease;
-display: none;
-      }
-
-      .egypt-datetime {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 15px;
-        border: 1px solid rgba(233, 183, 67, 0.45);
-        border-radius: 18px;
-        background: rgba(6, 19, 44, 0.88);
-        color: #fff;
-        backdrop-filter: blur(14px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-      }
-
-      .clock-emblem {
-        position: relative;
-        width: 48px;
-        height: 48px;
-        flex-shrink: 0;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        color: #e9b743;
-        font-size: 23px;
-      }
-
-      .clock-emblem::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border: 2px solid transparent;
-        border-top-color: #e9b743;
-        border-right-color: #e9b743;
-        border-radius: 50%;
-        animation: pharaohClockSpin 4s linear infinite;
-      }
-
-      .clock-emblem::after {
-        content: "";
-        position: absolute;
-        inset: 5px;
-        border: 1px dashed rgba(233, 183, 67, 0.55);
-        border-radius: 50%;
-        animation: pharaohClockSpin 8s linear infinite reverse;
-      }
-
-      @keyframes pharaohClockSpin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      .datetime-info {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        min-width: 125px;
-      }
-
-      .datetime-info span {
-        color: #d8c99f;
-        font-size: 11px;
-      }
-
-      .datetime-info strong {
-        color: #e9b743;
-        font-size: 17px;
-        direction: ltr;
-        text-align: right;
-        font-weight: 800;
-      }
-
-      .datetime-hide-btn {
-        width: 25px;
-        height: 25px;
-        border: 1px solid #e9b743;
-        border-radius: 50%;
-        background: #06132c;
-        color: #e9b743;
-        cursor: pointer;
-        font-size: 18px;
-      }
-
-      .datetime-widget.is-hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        display: none;
-        transform: translateX(-20px);
-      }
-
-      .datetime-show-btn {
-        display: none;
-        position: fixed;
-        top: 115px;
-        left: 18px;
-        z-index: 901;
-        width: 42px;
-        height: 42px;
-        border: 1px solid #e9b743;
-        border-radius: 50%;
-        background: #06132c;
-        color: #e9b743;
-        cursor: pointer;
-        font-size: 19px;
-        box-shadow: 0 5px 18px #0005;
-      }
-
-      .contact-numbers {
-        scroll-margin-top: 110px;
-      }
-
-      #bookingForm {
-        scroll-margin-top: 110px;
-      }
-
-      /* ===================================
-       3D EGYPTIAN GUARDIAN
-    =================================== */
-
-      .hero {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-      }
-
-      .guardian-scene {
-        position: absolute;
-        left: 2%;
-        top: 50%;
-        transform: translateY(-50%);
-        width: min(40vw, 500px);
-        height: min(78vh, 650px);
-        z-index: 4;
-        pointer-events: none;
-      }
-
-      #guardian3D {
-        width: 100%;
-        height: 100%;
-        position: relative;
-      }
-
-      #guardian3D canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      .guardian-particles {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-        z-index: 2;
-      }
-
-      .guardian-particle {
-        position: absolute;
-        bottom: -10px;
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: #ff9b22;
-        box-shadow: 0 0 12px 4px #ff5a00;
-        animation: guardianFire var(--duration) linear infinite;
-        animation-delay: var(--delay);
-      }
-
-      @keyframes guardianFire {
-        0% {
-          transform: translate3d(0, 0, 0) scale(0.5);
-          opacity: 0;
-        }
-
-        20% {
-          opacity: 1;
-        }
-
-        100% {
-          transform: translate3d(var(--drift), -500px, 0) scale(0);
-          opacity: 0;
-        }
-      }
-
-      @media (max-width: 900px) {
-        .guardian-scene {
-          width: 290px;
-          height: 420px;
-          left: -20px;
-          top: 52%;
-          opacity: 0.85;
-        }
-      }
-
-      @media (max-width: 600px) {
-        #google_translate_element select {
-          max-width: 130px;
-          padding: 8px;
-        }
-
-        .skip-intro {
-          bottom: 15px;
-          right: 15px;
-        }
-
-        .booking-contact-options {
-          flex-direction: column;
-        }
-
-        .booking-contact-btn {
-          width: 100%;
-          max-width: 300px;
-        }
-
-        .datetime-widget {
-          top: 100px;
-          left: 8px;
-          display: none;
-        }
-
-        .egypt-datetime {
-          padding: 7px 9px;
-          gap: 8px;
-        }
-
-        .clock-emblem {
-          width: 38px;
-          height: 38px;
-          font-size: 19px;
-        }
-
-        .datetime-info {
-          min-width: 105px;
-        }
-
-        .datetime-info strong {
-          font-size: 14px;
-        }
-
-        .guardian-scene {
-          width: 190px;
-          height: 300px;
-          left: -25px;
-          top: 38%;
-          opacity: 0.7;
-        }
-      }
-
-/* ===== PROFESSIONAL CAR DESCRIPTIONS ===== */
-
-.car-description {
-    text-align: left;
-    direction: ltr;
-}
-
-.car-tag {
-    display: inline-block;
-    color: #e9b743;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-    padding: 7px 12px;
-    background: rgba(233, 183, 67, 0.1);
-    border: 1px solid rgba(233, 183, 67, 0.25);
-    border-radius: 30px;
-}
-
-.car-description h3 {
-    color: #e9b743;
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-
-.car-description p {
-    color: #d0d8e5;
-    line-height: 1.9;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.car-description h4 {
-    color: #e9b743;
-    margin: 20px 0 12px;
-    font-size: 16px;
-}
-
-.car-description ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 20px;
-}
-
-.car-description ul li {
-    color: #e1e7f0;
-    padding: 9px 12px;
-    margin-bottom: 7px;
-    background: rgba(255,255,255,0.045);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 9px;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.car-description ul li::before {
-    content: "✦";
-    color: #e9b743;
-    margin-right: 10px;
-}
-
-.car-features {
-    display: grid;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.car-features div {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px;
-    background: rgba(255,255,255,0.045);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 10px;
-    color: #e9b743;
-}
-
-.car-features span {
-    color: #e1e7f0;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.car-slogan {
-    display: grid;
-    gap: 8px;
-    padding: 17px;
-    margin: 20px 0;
-    color: #e9b743;
-    background: rgba(233,183,67,0.08);
-    border-left: 3px solid #e9b743;
-    border-radius: 10px;
-    line-height: 1.8;
-    font-weight: bold;
-}
-
-.car-slogan strong {
-    color: #fff;
-    font-size: 13px;
-}
-
-@media (max-width: 600px) {
-    .car-description {
-        text-align: left;
-    }
-
-    .car-description p {
-        font-size: 13px;
-    }
-
-    .car-description h3 {
-        font-size: 18px;
-    }
-}
-
-    </style>
-  </head>
-
-  <body>
-  
-<div id="pharaohIntro">
-  <div class="intro-fire"></div>
-
-  <div class="intro-content">
-    <div class="pharaoh-letters">
-      <span>P</span><span>H</span><span>A</span>
-      <span>R</span><span>A</span><span>O</span><span>H</span>
+      <div class="egypt-word">EGYPT</div>
+      <p>DISCOVER THE LEGACY OF EGYPT</p>
     </div>
 
-    <div class="egypt-word">EGYPT</div>
-    <p>DISCOVER THE LEGACY OF EGYPT</p>
+    <div id="introSparks"></div>
   </div>
 
-  <div id="introSparks"></div>
-</div>
+  <!-- ROYAL ATMOSPHERE -->
+  <div class="royal-atmosphere">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>
+    <div class="aurora aurora-gold"></div>
+  </div>
 
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <span>𓂀</span>
+    <b>PHARAOH EGYPT</b>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
+      ☀️
+    </button>
+
+    <a class="logo" href="#home">
+      <span class="logo-icon">𓂀</span>
+      <span>
+        <b>PHARAOH EGYPT</b>
+        <small>YOUR JOURNEY, OUR PRIORITY</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="nav">
+
+      <div class="contact-menu-wrapper">
+
+        <button class="contact-menu-btn" id="contactMenuBtn"
+          type="button" aria-expanded="false" aria-controls="contactMenu">
+          Contact Us <span>⌄</span>
+        </button>
+
+        <div class="contact-dropdown" id="contactMenu">
+
+          <button type="button" class="contact-option" id="showWhatsApp">
+            <span>💬</span>
+            <span>Contact Us via WhatsApp</span>
+          </button>
+
+          <button type="button" class="contact-option" id="goBooking">
+            <span>📝</span>
+            <span>Complete the Booking Form</span>
+          </button>
+
+          <div class="whatsapp-numbers" id="whatsappNumbers">
+
+            <a href="https://wa.me/201028348346" target="_blank" rel="noopener noreferrer">
+              <span>🟢</span>
+              <span>01028348346</span>
+              <span>↗</span>
+            </a>
+
+            <a href="https://wa.me/201021023647" target="_blank" rel="noopener noreferrer">
+              <span>🟢</span>
+              <span>01021023647</span>
+              <span>↗</span>
+            </a>
+
+            <a href="https://wa.me/201287230388" target="_blank" rel="noopener noreferrer">
+              <span>🟢</span>
+              <span>01287230388</span>
+              <span>↗</span>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#about" data-i18n="navAbout">About Us</a>
+      <a href="#services" data-i18n="navServices">Our Services</a>
+      <a href="#destinations" data-i18n="navPlaces">Destinations</a>
+      <a href="destinations.html" data-i18n="navMap">Egypt Tourist Map</a>
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>
+      <a href="#booking" data-i18n="navBooking">Book Now</a>
+
+    </nav>
+
+    <div class="language-wrapper">
+      <div id="google_translate_element"></div>
     </div>
 
-    <!-- ROYAL ATMOSPHERE -->
-    <div class="royal-atmosphere">
-      <div class="aurora aurora-one"></div>
-      <div class="aurora aurora-two"></div>
-      <div class="aurora aurora-three"></div>
-      <div class="aurora aurora-gold"></div>
-    </div>
+  </header>
 
-    <!-- LOADER -->
-    <div class="loader" id="loader">
-      <span>𓂀</span>
-      <b>PHARAOH EGYPT</b>
-    </div>
+  <main>
 
-    <!-- HEADER -->
-    <header class="header">
-      <button
-        class="theme-toggle"
-        id="themeToggle"
-        type="button"
-        aria-label="تغيير المظهر"
-      >
-        ☀️
-      </button>
+    <!-- HERO -->
+    <section class="hero" id="home">
 
-      <a class="logo" href="#home">
-        <span class="logo-icon">𓂀</span>
-        <span>
-          <b>PHARAOH EGYPT</b>
-          <small>YOUR JOURNEY, OUR PRIORITY</small>
-        </span>
+      <div id="guardianScene" class="guardian-scene">
+        <div id="guardian3D"></div>
+        <div class="guardian-particles" id="guardianParticles"></div>
+      </div>
+
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <i></i>
+          <span>EGYPT · YOUR GATEWAY TO ANCIENT CIVILIZATION</span>
+          <i></i>
+        </div>
+
+        <div class="pyramid-mark" aria-hidden="true">◢ <span>△</span> ◢</div>
+
+        <h1 class="pharaoh-title">
+          <span>PHARAOH</span>
+          <em>EGYPT</em>
+        </h1>
+
+        <p class="seo-intro">
+          Discover Egypt with PHARAOH EGYPT. Explore the ancient wonders of
+          Luxor, Aswan and Cairo, enjoy the beauty of the Red Sea, and
+          experience comfortable private tours and professional transportation
+          throughout Egypt.
+        </p>
+
+        <div class="hero-divider">
+          <span></span>
+          <b>𓋹</b>
+          <span></span>
+        </div>
+
+        <div class="hero-ribbon">
+          PRIVATE TOURS & TOURIST TRANSPORTATION ACROSS EGYPT
+        </div>
+
+        <p>
+          Discover Egypt's most beautiful attractions, from world-famous
+          historical landmarks to hidden treasures waiting to be explored.
+          We are available 24 hours a day to help organize your trips and
+          provide an unforgettable travel experience. Our services cover
+          Luxor, Aswan, Abu Simbel, Marsa Alam, Hurghada and Cairo.
+        </p>
+
+        <div class="hero-actions">
+          <a class="gold-btn" href="#booking">
+            Plan Your Trip Now ↗
+          </a>
+
+          <a class="outline-btn" href="#destinations">
+            Explore Destinations
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <span><b>✦</b> <strong>Private Tours</strong></span>
+          <span><b>✦</b> <strong>Flexible Schedules</strong></span>
+          <span><b>✦</b> <strong>Easy Booking</strong></span>
+        </div>
+
+      </div>
+
+      <div class="hero-seal">
+        <span>𓋹</span>
+        <small>THE LAND OF THE PHARAOHS</small>
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="intro section" id="about">
+
+      <div class="intro-image2 reveal">
+        <img src="a.jpeg" alt="Discover Egypt with PHARAOH EGYPT">
+        <div></div>
+      </div>
+
+      <div class="intro-copy reveal">
+        <div class="kicker"></div>
+
+        <h2>
+          Your journey is more than just transportation,
+          <em>it is an experience worth living.</em>
+        </h2>
+
+        <p>
+          At PHARAOH EGYPT, we help you discover the most beautiful destinations
+          in Egypt through private transportation and customized tours.
+          Choose your destination and travel details, and our team will contact
+          you to arrange an experience that suits your needs.
+        </p>
+
+        <div class="intro-points">
+          <span>𓂀 <b>Your Comfort Matters</b></span>
+          <span>𓋹 <b>Multiple Destinations</b></span>
+          <span>𓆣 <b>Direct Communication</b></span>
+        </div>
+
+        <a class="under-link" href="#booking">
+          Start Planning Your Trip ↗
+        </a>
+      </div>
+
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section" id="services">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker"></div>
+          <h2>Our <em>Tourism Services</em></h2>
+        </div>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card reveal">
+          <img src="WhatsApp Image 2026-12-13 at 11.32.43 AM (2).jpeg" alt="Luxor tourist trips">
+
+          <div class="service-body">
+            <h3>Luxor Tourist Trips</h3>
+            <p>
+              Explore Luxor Temple, Karnak Temple, the Valley of the Kings
+              and the remarkable monuments on both banks of the Nile.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+
+          <div class="service-body car-description">
+            <span class="car-tag">PREMIUM TOURIST VAN</span>
+
+            <h3>Toyota Hiace – Travel in Complete Comfort Across Egypt 🇪🇬</h3>
+
+            <p>
+              Discover Egypt in comfort and style with our Toyota Hiace tourist van.
+            </p>
+
+            <p>
+              Whether you are arriving at the airport, exploring historical landmarks
+              in Luxor and Aswan, or enjoying the beautiful beaches of the Red Sea,
+              our transport service ensures a comfortable and enjoyable travel experience.
+              Our skilled drivers are experienced in the tourism sector and dedicated
+              to serving travelers.
+            </p>
+
+            <h4>Our Services Include</h4>
+
+            <ul>
+              <li>Airport transfers (pick-up and drop-off)</li>
+              <li>Private tours</li>
+              <li>Intercity transfers</li>
+              <li>Transportation for families and groups</li>
+              <li>Sightseeing trips</li>
+              <li>Hurghada, Luxor, Cairo and Aswan transfers</li>
+            </ul>
+
+            <p>
+              Enjoy a seamless journey, comfortable transport and professional
+              service throughout your trip in Egypt.
+            </p>
+
+            <div class="car-slogan">
+              Your journey is our responsibility.
+              <strong>Travel with us and discover the beauty of Egypt!</strong>
+            </div>
+
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="WhatsApp Image 2026-12-13 at 11.32.43 AM (1).jpeg" alt="Giza Pyramids">
+
+          <div class="service-body">
+            <h3>Giza Pyramids</h3>
+            <p>
+              Visit the Great Pyramids of Giza and the Great Sphinx
+              and experience the greatness of ancient Egyptian civilization.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+
+          <div class="service-body car-description">
+            <span class="car-tag">PRIVATE CAR SERVICE</span>
+
+            <h3>🇪🇬 Discover Egypt with Comfort & Style! 🚘</h3>
+
+            <p>Make your trip to Egypt more comfortable and enjoyable with us!</p>
+
+            <p>
+              We offer air-conditioned, comfortable sedan cars, providing private
+              transfers and sightseeing tours tailored for individuals and families.
+            </p>
+
+            <div class="car-features">
+              <div>🚗 <span>Vehicle capacity: 3 passengers plus the driver.</span></div>
+              <div>❄️ <span>Air-conditioning and comfort throughout your journey.</span></div>
+              <div>🧳 <span>Ample space for luggage.</span></div>
+              <div>🌍 <span>Trips and transfers to destinations all across Egypt.</span></div>
+            </div>
+
+            <p>
+              From the shores of the Red Sea to the charm of historic Cairo,
+              and the temples of Luxor and Aswan—discover the beauty of Egypt with us.
+            </p>
+
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="WhatsApp Image 2026-12-14 at 1.43.28 AM.jpeg" alt="Aswan Tours">
+
+          <div class="service-body">
+            <h3>Aswan Tours</h3>
+            <p>
+              Discover the High Dam, Philae Temple, the beauty of the Nile
+              and the traditional Nubian villages.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+
+          <div class="service-body car-description">
+            <span class="car-tag">PRIVATE CAR SERVICE</span>
+
+            <h3>🇪🇬 Discover Egypt with Comfort & Style! 🚘</h3>
+
+            <p>Make your trip to Egypt more comfortable and enjoyable with us!</p>
+
+            <p>
+              We offer air-conditioned, comfortable sedan cars, providing private
+              transfers and sightseeing tours tailored for individuals and families.
+            </p>
+
+            <div class="car-features">
+              <div>🚗 <span>Vehicle capacity: 3 passengers plus the driver.</span></div>
+              <div>❄️ <span>Air-conditioning and comfort throughout your journey.</span></div>
+              <div>🧳 <span>Ample space for luggage.</span></div>
+              <div>🌍 <span>Trips and transfers to destinations all across Egypt.</span></div>
+            </div>
+
+            <p>
+              From the shores of the Red Sea to the charm of historic Cairo,
+              and the temples of Luxor and Aswan—discover the beauty of Egypt with us.
+            </p>
+
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="WhatsApp Image 2026-12-13 at 11.32.43 AM (3).jpeg" alt="Red Sea Trips">
+
+          <div class="service-body">
+            <h3>Red Sea Trips</h3>
+            <p>
+              Enjoy Hurghada, Marsa Alam, beautiful beaches
+              and exciting water activities.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+
+          <div class="service-body car-description">
+            <span class="car-tag">PRIVATE CAR SERVICE</span>
+
+            <h3>🇪🇬 Discover Egypt with Comfort & Style! 🚘</h3>
+
+            <p>Make your trip to Egypt more comfortable and enjoyable with us!</p>
+
+            <p>
+              We offer air-conditioned, comfortable sedan cars, providing private
+              transfers and sightseeing tours tailored for individuals and families.
+            </p>
+
+            <div class="car-features">
+              <div>🚗 <span>Vehicle capacity: 3 passengers plus the driver.</span></div>
+              <div>❄️ <span>Air-conditioning and comfort throughout your journey.</span></div>
+              <div>🧳 <span>Ample space for luggage.</span></div>
+              <div>🌍 <span>Trips and transfers to destinations all across Egypt.</span></div>
+            </div>
+
+            <p>
+              From the shores of the Red Sea to the charm of historic Cairo,
+              and the temples of Luxor and Aswan—discover the beauty of Egypt with us.
+            </p>
+
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85" alt="Cairo Tours">
+          <div class="service-body">
+            <h3>Cairo City Tours</h3>
+            <p>
+              Explore historic Cairo, museums, traditional markets
+              and the city's most famous attractions.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=85" alt="Ancient Egyptian Monuments">
+          <div class="service-body">
+            <h3>Ancient Egyptian Monuments</h3>
+            <p>
+              Discover the history of ancient Egypt, its monuments
+              and remarkable archaeological sites.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://magazine.eg.wedding/wp-content/uploads/2025/01/%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D8%B9%D8%B3%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1-%D8%AF%D8%A7%D8%AE%D9%84-%D9%85%D8%B5%D8%B1-1024x683.jpg.webp" alt="Historic Egyptian Temples">
+          <div class="service-body">
+            <h3>Historic Temple Visits</h3>
+            <p>
+              Travel through ancient Egyptian temples and discover
+              the secrets of one of the world's greatest civilizations.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85" alt="Airport Transfers">
+          <div class="service-body">
+            <h3>Airport Pick-up & Drop-off</h3>
+            <p>
+              Enjoy convenient airport transfers to your hotel
+              or accommodation with comfortable transportation.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://expresstraveleg.com/wp-content/uploads/2025/01/11.jpg" alt="Private Cars">
+          <div class="service-body">
+            <h3>Private Car Transfers</h3>
+            <p>
+              Private transportation for individuals, families
+              and groups in comfortable vehicles.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Adventure Trips">
+          <div class="service-body">
+            <h3>Adventure Trips</h3>
+            <p>
+              Enjoy exciting adventures and explore Egypt's
+              beautiful deserts and natural landscapes.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85" alt="Beach Trips">
+          <div class="service-body">
+            <h3>Beach Trips</h3>
+            <p>
+              Spend unforgettable moments on Egypt's beautiful beaches
+              and enjoy the Red Sea.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85" alt="Nile River Experiences">
+          <div class="service-body">
+            <h3>Nile River Experiences</h3>
+            <p>
+              Enjoy the beauty of the Nile, relaxing river trips
+              and breathtaking views.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Nature Trips">
+          <div class="service-body">
+            <h3>Nature Trips</h3>
+            <p>
+              Discover Egypt's natural scenery, oases
+              and beautiful open landscapes.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Exploration Trips">
+          <div class="service-body">
+            <h3>Exploration Trips</h3>
+            <p>
+              Discover new destinations and unique experiences
+              across different parts of Egypt.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85" alt="Intercity Trips">
+          <div class="service-body">
+            <h3>Intercity Transfers</h3>
+            <p>
+              Travel between Luxor, Aswan, Hurghada, Cairo
+              and many other destinations.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=85" alt="Customized Tours">
+          <div class="service-body">
+            <h3>Customized Private Tours</h3>
+            <p>
+              Choose your destination and trip duration.
+              We will help organize an experience tailored to you.
+            </p>
+            <a href="#booking">↗</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="egypt-gallery-grid" id="egyptGalleryGrid"></div>
+
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="destinations section" id="destinations">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker"></div>
+          <h2>Egypt… <em>A World of Stories</em></h2>
+        </div>
+      </div>
+
+      <div class="pharaoh-animation" aria-label="PHARAOH EGYPT">
+        <span>P</span><span>H</span><span>A</span><span>R</span><span>A</span>
+        <span>O</span><span>H</span><span class="word-space"></span>
+        <span>E</span><span>G</span><span>Y</span><span>P</span><span>T</span>
+      </div>
+
+      <div class="destination-grid">
+
+        <a class="destination large reveal" href="#booking"
+          style="--photo: url('https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1100&q=85');">
+          <b>The Pyramids</b>
+          <span>Ancient Civilization</span>
+          <i>↗</i>
+        </a>
+
+        <a class="destination reveal" href="#booking"
+          style="--photo: url('https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=900&q=85');">
+          <b>Aswan</b>
+          <span>Nile Serenity & Southern Charm</span>
+          <i>↗</i>
+        </a>
+
+        <a class="destination reveal" href="#booking"
+          style="--photo: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85');">
+          <b>Hurghada</b>
+          <span>Red Sea & Beautiful Beaches</span>
+          <i>↗</i>
+        </a>
+
+        <a class="destination reveal" href="#booking"
+          style="--photo: url('https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=900&q=85');">
+          <b>Cairo</b>
+          <span>The Pyramids & The Heart of Egypt</span>
+          <i>↗</i>
+        </a>
+
+        <a class="destination reveal" href="#booking"
+          style="--photo: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85');">
+          <b>Red Sea</b>
+          <span>Coastal Trips & Relaxation</span>
+          <i>↗</i>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery section" id="gallery">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker"></div>
+          <h2>Photo <em>Gallery</em></h2>
+        </div>
+
+        <p>
+          Explore some of the beautiful places and unforgettable experiences
+          waiting for you in Egypt.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <figure class="reveal">
+          <img src="191965.jpg" alt="Ancient Egyptian Temples">
+          <figcaption>Timeless Egyptian Monuments</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=85" alt="Giza Pyramids">
+          <figcaption>The Giza Pyramids</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85" alt="Nile River">
+          <figcaption>The Beauty of the Nile</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=900&q=85" alt="Aswan">
+          <figcaption>The Charm of Southern Egypt</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85" alt="Red Sea Beaches">
+          <figcaption>Red Sea Beaches</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="booking-section section" id="booking">
+
+      <div class="booking-heading reveal">
+        <div class="kicker"></div>
+        <h2>Plan Your Trip <em>With Us</em></h2>
+
+        <div class="booking-contact-options">
+
+          <button type="button" class="booking-contact-btn" data-contact-action="whatsapp">
+            💬 WhatsApp
+          </button>
+
+          <button type="button" class="booking-contact-btn" data-contact-action="booking">
+            📝 Complete Booking Details
+          </button>
+
+        </div>
+      </div>
+
+      <div class="booking-layout reveal">
+
+        <form id="bookingForm">
+
+          <div class="form-title">
+            <span>𓂀</span>
+            <div>
+              <b>Booking Details</b>
+              <small>Please enter your requested trip details</small>
+            </div>
+          </div>
+
+          <div class="form-grid">
+
+            <label>
+              <span>1. Service Type *</span>
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="Private Tour">Private Tour</option>
+                <option value="Private Transportation">Private Transportation</option>
+                <option value="Airport Transfer">Airport Transfer</option>
+                <option value="Intercity Transfer">Intercity Transfer</option>
+                <option value="Customized Trip">Customized Trip</option>
+              </select>
+            </label>
+
+            <label>
+              <span>2. Governorate *</span>
+              <select id="destination" name="destination" required>
+                <option value="">Select a governorate</option>
+              </select>
+            </label>
+
+            <label>
+              <span>3. Tourist Attraction / Destination *</span>
+              <select id="attraction" name="attraction" required disabled>
+                <option value="">Select a governorate first</option>
+              </select>
+            </label>
+
+            <label>
+              <span>4. Trip Date *</span>
+              <input type="date" id="date" name="date" required>
+            </label>
+
+            <label>
+              <span>5. Number of Travelers *</span>
+              <input type="number" id="people" name="people" min="1" max="100"
+                placeholder="Enter the number of travelers" required>
+            </label>
+
+            <label>
+              <span>6. Pick-up Location / Hotel *</span>
+              <input type="text" id="pickup" name="pickup"
+                placeholder="Enter your hotel or pick-up location" required>
+            </label>
+
+            <label>
+              <span>7. Full Name *</span>
+              <input type="text" id="name" name="name"
+                placeholder="Enter your full name" autocomplete="name" required>
+            </label>
+
+            <label>
+              <span>8. Phone / WhatsApp Number *</span>
+              <input type="tel" id="phone" name="phone"
+                placeholder="+20 1xxxxxxxxx" autocomplete="tel" required>
+            </label>
+
+            <label class="full">
+              <span>9. Additional Notes (Optional)</span>
+              <textarea id="details" name="details" rows="4"
+                placeholder="Enter any additional requests or details..."></textarea>
+            </label>
+
+          </div>
+
+          <button class="gold-btn send-btn" type="submit">
+            <span>Send Booking Request via WhatsApp</span>
+            <b>↗</b>
+          </button>
+
+          <small class="privacy-note">
+            You will be able to review your booking message in WhatsApp before sending it.
+          </small>
+
+          <p id="formError" class="form-error" role="alert"></p>
+
+        </form>
+
+        <aside class="booking-aside">
+          <div class="aside-art"></div>
+
+          <div class="aside-content">
+            <span class="kicker">PHARAOH EGYPT</span>
+
+            <h3>
+              Your Next Journey<br>
+              <em>Starts Right Here.</em>
+            </h3>
+
+            <p>
+              Tell us what you need, and we will help you organize
+              and prepare your next trip.
+            </p>
+
+            <div class="aside-feature">✦ Direct Communication via WhatsApp</div>
+            <div class="aside-feature">✦ Choose Your Destination and Travel Date</div>
+            <div class="aside-feature">✦ Trips for Individuals and Families</div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="social-footer">
+
+    <h3>Follow Us and Get in Touch</h3>
+
+    <div class="social-links">
+
+      <a href="https://www.facebook.com/profile.php?id=61596766145240"
+        target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <i class="fa-brands fa-facebook"></i>
       </a>
 
-      <!-- زر القائمة -->
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="فتح القائمة"
-        aria-expanded="false"
-        aria-controls="nav"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <a href="https://wa.me/201028348346"
+        target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
 
-    
-<!-- Navigation Menu: One nav element only -->
-<nav id="nav">
-
-  <div class="contact-menu-wrapper">
-
-    <button
-      class="contact-menu-btn"
-      id="contactMenuBtn"
-      type="button"
-      aria-expanded="false"
-      aria-controls="contactMenu"
-    >
-      Contact Us <span>⌄</span>
-    </button>
-
-    <div class="contact-dropdown" id="contactMenu">
-
-      <button type="button" class="contact-option" id="showWhatsApp">
-        <span>💬</span>
-        <span>Contact Us via WhatsApp</span>
-      </button>
-
-      <button type="button" class="contact-option" id="goBooking">
-        <span>📝</span>
-        <span>Fill Out the Booking Form</span>
-      </button>
-
-      <!-- WhatsApp Numbers -->
-      <div class="whatsapp-numbers" id="whatsappNumbers">
-
-        <a href="https://wa.me/201028348346" target="_blank" rel="noopener noreferrer">
-          <span>🟢</span>
-          <span>01028348346</span>
-          <span>↗</span>
-        </a>
-
-        <a href="https://wa.me/201021023647" target="_blank" rel="noopener noreferrer">
-          <span>🟢</span>
-          <span>01021023647</span>
-          <span>↗</span>
-        </a>
-
-        <a href="https://wa.me/201287230388" target="_blank" rel="noopener noreferrer">
-          <span>🟢</span>
-          <span>01287230388</span>
-          <span>↗</span>
-        </a>
-
-      </div>
-
-    </div>
-  </div>
-
-  <a href="#home" data-i18n="navHome">Home</a>
-  <a href="#about" data-i18n="navAbout">About Us</a>
-  <a href="#services" data-i18n="navServices">Our Services</a>
-  <a href="#destinations" data-i18n="navPlaces">Destinations</a>
-  <a href="destinations.html" data-i18n="navMap">Egypt Tourist Map</a>
-  <a href="#gallery" data-i18n="navGallery">Gallery</a>
-  <a href="#booking" data-i18n="navBooking">Book Now</a>
-
-</nav>
-
-      <div class="language-wrapper">
-        <div id="google_translate_element"></div>
-      </div>
-    </header>
-
-    <main>
-      <!-- HERO SECTION -->
-      <section class="hero" id="home">
-        <!-- الحارس ثلاثي الأبعاد: عنصر واحد فقط -->
-        <div id="guardianScene" class="guardian-scene">
-          <div id="guardian3D"></div>
-          <div class="guardian-particles" id="guardianParticles"></div>
-        </div>
-
-        <div class="hero-bg"></div>
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-          <div class="eyebrow">
-            <i></i>
-            <span data-i18n="heroEyebrow"> مصر · بوابتك لاكتشاف الحضارة </span>
-            <i></i>
-          </div>
-
-          <div class="pyramid-mark" aria-hidden="true">◢ <span>△</span> ◢</div>
-
-      
-<h1 class="pharaoh-title">
-  <span>PHARAOH</span>
-  <em>EGYPT</em>
-</h1>
-
-
-          <div class="hero-divider">
-            <span></span>
-            <b>𓋹</b>
-            <span></span>
-          </div>
-
-          <div class="hero-ribbon" data-i18n="heroRibbon">
-            خدمات النقل السياحي والرحلات الخاصة داخل مصر
-          </div>
-
-          <p data-i18n="heroText">
-            معنا تقدر تكتشف أجمل معالم مصر، من أشهر الأماكن إلى الكنوز الخفية
-            التي لم يكتشفها الكثيرون بعد. نحن في خدمتكم على مدار 24 ساعة،
-            لنساعدكم في تنظيم رحلاتكم وتقديم أفضل تجربة سياحية. نوفر خدماتنا في:
-            الأقصر، أسوان، أبو سمبل، مرسى علم، الغردقة، والقاهرة.
-          </p>
-
-          <div class="hero-actions">
-            <a class="gold-btn" href="#booking" data-i18n="heroBook">
-              خطط لرحلتك الآن ↗
-            </a>
-
-            <a class="outline-btn" href="#destinations" data-i18n="heroExplore">
-              اكتشف الوجهات
-            </a>
-          </div>
-
-          <div class="hero-trust">
-            <span
-              ><b>✦</b>
-              <strong data-i18n="heroPrivate">رحلات خاصة</strong></span
-            >
-            <span
-              ><b>✦</b>
-              <strong data-i18n="heroFlexible">مواعيد مرنة</strong></span
-            >
-            <span><b>✦</b> <strong data-i18n="heroEasy">حجز سهل</strong></span>
-          </div>
-        </div>
-
-        <div class="hero-seal">
-          <span>𓋹</span>
-          <small data-i18n="heroSeal">أرض الفراعنة</small>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="intro section" id="about">
-        <div class="intro-image2 reveal">
-          <img src="a.jpeg" alt="PHARAOH EGYPT" />
-          <div></div>
-        </div>
-
-        <div class="intro-copy reveal">
-          <div class="kicker"></div>
-
-          <h2 data-i18n="aboutTitle">
-            رحلتك ليست مجرد انتقال،
-            <em>بل تجربة تستحق أن تعيشها.</em>
-          </h2>
-
-          <p data-i18n="aboutText">
-            في PHARAOH EGYPT نساعدك على اكتشاف أجمل الأماكن في مصر من خلال خدمات
-            النقل السياحي والرحلات الخاصة. اختر وجهتك وتفاصيل رحلتك، وسنتواصل
-            معك لترتيب تجربة تناسب احتياجاتك.
-          </p>
-
-          <div class="intro-points">
-            <span>𓂀 <b data-i18n="aboutPoint1">اهتمام براحتك</b></span>
-            <span>𓋹 <b data-i18n="aboutPoint2">وجهات متنوعة</b></span>
-            <span>𓆣 <b data-i18n="aboutPoint3">تواصل مباشر</b></span>
-          </div>
-
-          <a class="under-link" href="#booking" data-i18n="aboutLink">
-            ابدأ التخطيط لرحلتك ↗
-          </a>
-        </div>
-      </section>
-
-      <!-- SERVICES -->
-      <section class="services section" id="services">
-        <div class="section-head reveal">
-          <div>
-            <div class="kicker"></div>
-            <h2 data-i18n="servicesTitle">خدماتنا <em>السياحية</em></h2>
-          </div>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <img src="WhatsApp Image 2026-12-13 at 11.32.43 AM (2).jpeg" alt="" />
-            <div class="service-body">
-            
-              <p data-i18n="service1p">
-                اكتشف معابد الأقصر والكرنك ووادي الملوك ومعالم البرين الشرقي
-                والغربي.
-              </p>
-              <a href="#booking">↗</a>
-            </div>
-
-<div class="service-body car-description">
-
-    <span class="car-tag">PREMIUM TOURIST VAN</span>
-
-    <h3>Toyota Hiace – Travel in Complete Comfort Across Egypt 🇪🇬</h3>
-
-    <p>
-        Discover Egypt in comfort and style with our Toyota Hiace tourist van.
-    </p>
-
-    <p>
-        Whether you are arriving at the airport, exploring historical landmarks
-        in Luxor and Aswan, or enjoying the beautiful beaches of the Red Sea,
-        our transport service ensures a comfortable and enjoyable travel experience.
-        Our skilled drivers are experienced in the tourism sector and dedicated
-        to serving travelers.
-    </p>
-
-    <h4>Our Services Include</h4>
-
-    <ul>
-        <li>Airport transfers (pick-up and drop-off)</li>
-        <li>Private tours</li>
-        <li>Intercity transfers</li>
-        <li>Transportation for families and groups</li>
-        <li>Sightseeing trips</li>
-        <li>Hurghada, Luxor, Cairo, and Aswan transfers</li>
-    </ul>
-
-    <p>
-        Enjoy a seamless journey, comfortable transport, and professional
-        service throughout your trip in Egypt.
-    </p>
-
-    <div class="car-slogan">
-        Your journey is our responsibility.
-        <strong>Travel with us and discover the beauty of Egypt!</strong>
-    </div>
-
-    <a href="#booking">↗</a>
-
-</div>
-
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="WhatsApp Image 2026-12-13 at 11.32.43 AM (1).jpeg"
-              alt="أهرامات الجيزة"
-            />
-            <div class="service-body">
-              <p>
-                زيارة أهرامات الجيزة وأبو الهول والاستمتاع بعظمة الحضارة
-                المصرية.
-              </p>
-              <a href="#booking"></a>
-            </div>
-
-<div class="service-body car-description">
-
-    <span class="car-tag">PRIVATE CAR SERVICE</span>
-
-    <h3>🇪🇬 Discover Egypt with Comfort & Style! 🚘</h3>
-
-    <p>
-        Make your trip to Egypt more comfortable and enjoyable with us!
-    </p>
-
-    <p>
-        We offer air-conditioned, comfortable sedan cars, providing private
-        transfers and sightseeing tours tailored for individuals and families.
-    </p>
-
-    <div class="car-features">
-
-        <div>🚗 <span>Vehicle capacity: 3 passengers plus the driver.</span></div>
-
-        <div>❄️ <span>Air-conditioning and comfort throughout your journey.</span></div>
-
-        <div>🧳 <span>Ample space for luggage.</span></div>
-
-        <div>🌍 <span>Trips and transfers to destinations all across Egypt.</span></div>
+      <a href="https://www.instagram.com/YOUR_USERNAME/"
+        target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
 
     </div>
 
-    <p>
-        From the shores of the Red Sea to the charm of historic Cairo,
-        and the temples of Luxor and Aswan—discover the beauty of Egypt with us.
-    </p>
+    <p>© 2026 PHARAOH EGYPT | All Rights Reserved</p>
 
-    <a href="#booking"></a>
+  </footer>
 
-</div>
+  <!-- MAIN SCRIPT -->
+  <script src="script.js"></script>
 
-          </article>
+  <!-- GALLERY SCRIPT -->
+  <script src="gallery.js" defer></script>
 
-          <article class="service-card reveal">
-            <img
-              src="WhatsApp Image 2026-12-14 at 1.43.28 AM.jpeg"
-              alt="أسوان"
-            />
-            <div class="service-body">
-              <p>اكتشف السد العالي ومعبد فيلة وجمال النيل والقرى النوبية.</p>
-              <a href="#booking"></a>
-
-<div class="service-body car-description">
-
-    <span class="car-tag">PRIVATE CAR SERVICE</span>
-
-    <h3>🇪🇬 Discover Egypt with Comfort & Style! 🚘</h3>
-
-    <p>
-        Make your trip to Egypt more comfortable and enjoyable with us!
-    </p>
-
-    <p>
-        We offer air-conditioned, comfortable sedan cars, providing private
-        transfers and sightseeing tours tailored for individuals and families.
-    </p>
-
-    <div class="car-features">
-
-        <div>🚗 <span>Vehicle capacity: 3 passengers plus the driver.</span></div>
-
-        <div>❄️ <span>Air-conditioning and comfort throughout your journey.</span></div>
-
-        <div>🧳 <span>Ample space for luggage.</span></div>
-
-        <div>🌍 <span>Trips and transfers to destinations all across Egypt.</span></div>
-
-    </div>
-
-    <p>
-        From the shores of the Red Sea to the charm of historic Cairo,
-        and the temples of Luxor and Aswan—discover the beauty of Egypt with us.
-    </p>
-
-
-    <a href="#booking"></a>
-
-</div>
-
-            </div>
-            
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="WhatsApp Image 2026-12-13 at 11.32.43 AM (3).jpeg"
-              alt="البحر الأحمر"
-            />
-            <div class="service-body">
-              <p>استمتع بالغردقة ومرسى علم والشواطئ والأنشطة البحرية.</p>
-              <a href="#booking">↗</a>
-            </div>
-            
-<div class="service-body car-description">
-
-    <span class="car-tag">PRIVATE CAR SERVICE</span>
-
-    <h3>🇪🇬 Discover Egypt with Comfort & Style! 🚘</h3>
-
-    <p>
-        Make your trip to Egypt more comfortable and enjoyable with us!
-    </p>
-
-    <p>
-        We offer air-conditioned, comfortable sedan cars, providing private
-        transfers and sightseeing tours tailored for individuals and families.
-    </p>
-
-    <div class="car-features">
-
-        <div>🚗 <span>Vehicle capacity: 3 passengers plus the driver.</span></div>
-
-        <div>❄️ <span>Air-conditioning and comfort throughout your journey.</span></div>
-
-        <div>🧳 <span>Ample space for luggage.</span></div>
-
-        <div>🌍 <span>Trips and transfers to destinations all across Egypt.</span></div>
-
-    </div>
-
-    <p>
-        From the shores of the Red Sea to the charm of historic Cairo,
-        and the temples of Luxor and Aswan—discover the beauty of Egypt with us.
-    </p>
-
-    <a href="#booking"></a>
-
-</div>
-
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85"
-              alt="القاهرة"
-            />
-            <div class="service-body">
-              <h3>جولات القاهرة</h3>
-              <p>اكتشف القاهرة التاريخية والمتاحف والأسواق والأماكن الشهيرة.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=85"
-              alt="آثار مصر"
-            />
-            <div class="service-body">
-              <h3>جولات الآثار المصرية</h3>
-              <p>رحلات لاكتشاف تاريخ مصر القديم وآثارها ومعالمها الأثرية.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://magazine.eg.wedding/wp-content/uploads/2025/01/%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D8%B9%D8%B3%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1-%D8%AF%D8%A7%D8%AE%D9%84-%D9%85%D8%B5%D8%B1-1024x683.jpg.webp"
-              alt="المعابد المصرية"
-            />
-            <div class="service-body">
-              <h3>زيارة المعابد التاريخية</h3>
-              <p>
-                جولات بين المعابد المصرية القديمة والتعرف على أسرار الحضارة.
-              </p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85"
-              alt="استقبال المطارات"
-            />
-            <div class="service-body">
-              <h3>استقبال وتوصيل المطارات</h3>
-              <p>
-                استقبال من المطار وتوصيل آمن ومريح إلى الفندق ومكان الإقامة.
-              </p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://expresstraveleg.com/wp-content/uploads/2025/01/11.jpg"
-              alt="سيارات خاصة"
-            />
-            <div class="service-body">
-              <h3>سيارات خاصة</h3>
-              <p>تنقلات خاصة للأفراد والعائلات والمجموعات بسيارات مريحة.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85"
-              alt="رحلات المغامرات"
-            />
-            <div class="service-body">
-              <h3>رحلات المغامرات</h3>
-              <p>استمتع بتجارب المغامرة واستكشاف الطبيعة والصحراء المصرية.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85"
-              alt="رحلات الشواطئ"
-            />
-            <div class="service-body">
-              <h3>رحلات الشواطئ</h3>
-              <p>أوقات ممتعة على أجمل الشواطئ المصرية والاستمتاع بالبحر.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85"
-              alt="رحلات نهر النيل"
-            />
-            <div class="service-body">
-              <h3>تجارب نهر النيل</h3>
-              <p>استمتع بجمال نهر النيل والرحلات النيلية والمناظر الساحرة.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85"
-              alt="رحلات الطبيعة"
-            />
-            <div class="service-body">
-              <h3>رحلات الطبيعة</h3>
-              <p>اكتشف المناظر الطبيعية والواحات والمناطق المفتوحة في مصر.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"
-              alt="رحلات الاستكشاف"
-            />
-            <div class="service-body">
-              <h3>رحلات الاستكشاف</h3>
-              <p>اكتشف وجهات جديدة وتجارب مختلفة في مختلف أنحاء مصر.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85"
-              alt="رحلات بين المدن"
-            />
-            <div class="service-body">
-              <h3>رحلات بين المدن</h3>
-              <p>من الأقصر إلى أسوان والغردقة والقاهرة ووجهات أخرى.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-
-          <article class="service-card reveal">
-            <img
-              src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=85"
-              alt="رحلات مخصصة"
-            />
-            <div class="service-body">
-              <h3>رحلات سياحية مخصصة</h3>
-              <p>اختر وجهتك ومدة رحلتك وسنساعدك في تنظيم تجربة تناسبك.</p>
-              <a href="#booking">↗</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="egypt-gallery-grid" id="egyptGalleryGrid"></div>
-      </section>
-
-      <!-- DESTINATIONS -->
-      <section class="destinations section" id="destinations">
-        <div class="section-head reveal">
-          <div>
-            <div class="kicker"></div>
-            <h2 data-i18n="destTitle">مصر… <em>عالم من الحكايات</em></h2>
-          </div>
-        </div>
-
-        <div class="pharaoh-animation" aria-label="PHARAOH EGYPT">
-          <span>P</span><span>H</span><span>A</span><span>R</span><span>A</span>
-          <span>O</span><span>H</span><span class="word-space"></span>
-          <span>E</span><span>G</span><span>Y</span><span>P</span><span>T</span>
-        </div>
-
-        <div class="destination-grid">
-          <a
-            class="destination large reveal"
-            href="#booking"
-            style="
-              --photo: url(&quot;https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1100&q=85&quot;);
-            "
-          >
-            <b data-i18n="placePyramids">الأهرامات</b>
-            <span data-i18n="placeLuxorSub">الحضارة القديمة</span>
-            <i>↗</i>
-          </a>
-
-          <a
-            class="destination reveal"
-            href="#booking"
-            style="
-              --photo: url(&quot;https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=900&q=85&quot;);
-            "
-          >
-            <b data-i18n="placeAswan">أسوان</b>
-            <span data-i18n="placeAswanSub">هدوء النيل وسحر الجنوب</span>
-            <i>↗</i>
-          </a>
-
-          <a
-            class="destination reveal"
-            href="#booking"
-            style="
-              --photo: url(&quot;https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85&quot;);
-            "
-          >
-            <b data-i18n="placeHurghada">الغردقة</b>
-            <span data-i18n="placeHurghadaSub">البحر الأحمر والشواطئ</span>
-            <i>↗</i>
-          </a>
-
-          <a
-            class="destination reveal"
-            href="#booking"
-            style="
-              --photo: url(&quot;https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=900&q=85&quot;);
-            "
-          >
-            <b data-i18n="placeCairo">القاهرة</b>
-            <span data-i18n="placeCairoSub">الأهرامات وقلب مصر</span>
-            <i>↗</i>
-          </a>
-
-          <a
-            class="destination reveal"
-            href="#booking"
-            style="
-              --photo: url(&quot;https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85&quot;);
-            "
-          >
-            <b data-i18n="placeRedSea">البحر الأحمر</b>
-            <span data-i18n="placeRedSeaSub">رحلات واسترخاء على الساحل</span>
-            <i>↗</i>
-          </a>
-        </div>
-      </section>
-
-      <!-- GALLERY -->
-      <section class="gallery section" id="gallery">
-        <div class="section-head reveal">
-          <div>
-            <div class="kicker"></div>
-            <h2 data-i18n="galleryTitle">معرض <em>الصور</em></h2>
-          </div>
-
-          <p data-i18n="galleryIntro">
-            شاهد بعضاً من الأماكن والتجارب التي تنتظرك في رحلتك.
-          </p>
-        </div>
-
-        <div class="gallery-grid">
-          <figure class="reveal">
-            <img src="191965.jpg" alt="معابد مصر" />
-            <figcaption data-i18n="gallery1">آثار مصر الخالدة</figcaption>
-          </figure>
-
-          <figure class="reveal">
-            <img
-              src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=85"
-              alt="أهرامات الجيزة"
-            />
-            <figcaption data-i18n="gallery2">أهرامات الجيزة</figcaption>
-          </figure>
-
-          <figure class="reveal">
-            <img
-              src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85"
-              alt="نهر النيل"
-            />
-            <figcaption data-i18n="gallery3">جمال النيل</figcaption>
-          </figure>
-
-          <figure class="reveal">
-            <img
-              src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=900&q=85"
-              alt="أسوان"
-            />
-            <figcaption data-i18n="gallery4">سحر الجنوب</figcaption>
-          </figure>
-
-          <figure class="reveal">
-            <img
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85"
-              alt="البحر"
-            />
-            <figcaption data-i18n="gallery5">شواطئ البحر الأحمر</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- BOOKING -->
-      <section class="booking-section section" id="booking">
-        <div class="booking-heading reveal">
-          <div class="kicker"></div>
-
-          <h2 data-i18n="bookingTitle">خطط لرحلتك <em>معنا</em></h2>
-
-          <div class="booking-contact-options">
-            <button
-              type="button"
-              class="booking-contact-btn"
-              data-contact-action="whatsapp"
-            >
-              💬 واتساب
-            </button>
-
-            <button
-              type="button"
-              class="booking-contact-btn"
-              data-contact-action="booking"
-            >
-              📝 تعبئة بيانات الحجز
-            </button>
-          </div>
-
-       
-<div class="booking-layout reveal">
-
-  <form id="bookingForm">
-
-    <div class="form-title">
-      <span>𓂀</span>
-      <div>
-        <b>بيانات الحجز</b>
-        <small>يرجى إدخال بيانات الرحلة المطلوبة</small>
-      </div>
-    </div>
-
-    <div class="form-grid">
-
-      <!-- 1. نوع الخدمة -->
-      <label>
-        <span>1. نوع الخدمة *</span>
-        <select id="service" name="service" required>
-          <option value="">اختر نوع الخدمة</option>
-          <option value="رحلة سياحية">رحلة سياحية</option>
-          <option value="نقل خاص">نقل خاص</option>
-          <option value="استقبال من المطار">استقبال من المطار</option>
-          <option value="رحلة بين المدن">رحلة بين المدن</option>
-          <option value="رحلة مخصصة">رحلة مخصصة</option>
-        </select>
-      </label>
-
-      <!-- 2. المحافظة -->
-      <label>
-        <span>2. المحافظة *</span>
-        <select id="destination" name="destination" required>
-          <option value="">اختر المحافظة</option>
-        </select>
-      </label>
-
-      <!-- 3. المعلم السياحي -->
-      <label>
-        <span>3. المعلم السياحي / الوجهة *</span>
-        <select id="attraction" name="attraction" required disabled>
-          <option value="">اختر المحافظة أولاً</option>
-        </select>
-      </label>
-
-      <!-- 4. تاريخ الرحلة -->
-      <label>
-        <span>4. تاريخ الرحلة *</span>
-        <input
-          type="date"
-          id="date"
-          name="date"
-          required
-        >
-      </label>
-
-      <!-- 5. عدد الأشخاص -->
-      <label>
-        <span>5. عدد الأشخاص *</span>
-        <input
-          type="number"
-          id="people"
-          name="people"
-          min="1"
-          max="100"
-          placeholder="أدخل عدد الأشخاص"
-          required
-        >
-      </label>
-
-      <!-- 6. مكان الاستقبال -->
-      <label>
-        <span>6. مكان الاستقبال / الفندق *</span>
-        <input
-          type="text"
-          id="pickup"
-          name="pickup"
-          placeholder="اسم الفندق أو مكان الاستقبال"
-          required
-        >
-      </label>
-
-      <!-- 7. الاسم بالكامل -->
-      <label>
-        <span>7. الاسم بالكامل *</span>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          placeholder="اكتب اسمك بالكامل"
-          autocomplete="name"
-          required
-        >
-      </label>
-
-      <!-- 8. رقم الهاتف -->
-      <label>
-        <span>8. رقم الهاتف / واتساب *</span>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          placeholder="+20 1xxxxxxxxx"
-          autocomplete="tel"
-          required
-        >
-      </label>
-
-      <!-- 9. ملاحظات إضافية -->
-      <label class="full">
-        <span>9. ملاحظات إضافية (اختياري)</span>
-        <textarea
-          id="details"
-          name="details"
-          rows="4"
-          placeholder="اكتب أي طلبات أو تفاصيل إضافية..."
-        ></textarea>
-      </label>
-
-    </div>
-
-    <button class="gold-btn send-btn" type="submit">
-      <span>إرسال طلب الحجز عبر واتساب</span>
-      <b>↗</b>
-    </button>
-
-    <small class="privacy-note">
-      ستتمكن من مراجعة رسالة الحجز بنفسك داخل واتساب قبل إرسالها.
-    </small>
-
-    <p id="formError" class="form-error" role="alert"></p>
-
-  </form>
-
-  <aside class="booking-aside">
-    <div class="aside-art"></div>
-
-    <div class="aside-content">
-      <span class="kicker">PHARAOH EGYPT</span>
-
-      <h3>
-        رحلتك القادمة<br>
-        <em>تبدأ من هنا.</em>
-      </h3>
-
-      <p>
-        أخبرنا بما تحتاجه وسنساعدك في تجهيز وتنظيم رحلتك.
-      </p>
-
-      <div class="aside-feature">
-        ✦ تواصل مباشر عبر واتساب
-      </div>
-
-      <div class="aside-feature">
-        ✦ اختر وجهتك وموعد رحلتك
-      </div>
-
-      <div class="aside-feature">
-        ✦ رحلات للأفراد والعائلات
-      </div>
-    </div>
-  </aside>
-
-</div>
-
-    <!-- MAIN SCRIPT -->
-    <script src="script.js"></script>
-
-    <!-- CONTACT NAVIGATION -->
-    <script>
-      document.addEventListener(
-        "click",
-        function (event) {
-          const target = event.target;
-
-          if (!(target instanceof Element)) return;
-
-          const whatsappButton = target.closest(
-            "#showWhatsApp, [data-contact-action='whatsapp']",
-          );
-
-          const bookingButton = target.closest(
-            "#goBooking, [data-contact-action='booking']",
-          );
-
-          if (!whatsappButton && !bookingButton) return;
-
-          event.preventDefault();
-          event.stopImmediatePropagation();
-
-          document
-            .getElementById("contactMenu")
-            ?.classList.remove("active", "open");
-
-          document
-            .getElementById("contactMenuBtn")
-            ?.setAttribute("aria-expanded", "false");
-
-          document.getElementById("nav")?.classList.remove("open");
-
-          if (whatsappButton) {
-            const numbers = document.querySelector(".contact-numbers");
-
-            numbers?.scrollIntoView({
-              behavior: "smooth",
-              block: "center",
-            });
-
-            return;
-          }
-
-          if (bookingButton) {
-            const form = document.getElementById("bookingForm");
-            const nameInput = document.getElementById("name");
-
-            if (form) {
-              form.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
-
-              setTimeout(function () {
-                nameInput?.focus({ preventScroll: true });
-              }, 700);
-            }
-          }
-        },
-        true,
-      );
-    </script>
-
-    <!-- GOOGLE TRANSLATE -->
-    <script>
-    function googleTranslateElementInit() {
-        new google.translate.TranslateElement(
-            {
-                pageLanguage: "ar",
-                includedLanguages: "en,fr,de,es,it,ru,zh-CN",
-                autoDisplay: false,
-            },
-            "google_translate_element"
-        );
-
-        setTimeout(function () {
-            const googleSelect = document.querySelector(".goog-te-combo");
-
-            if (googleSelect) {
-                googleSelect.value = "en";
-                googleSelect.dispatchEvent(new Event("change"));
-            }
-        }, 1000);
-    }
-</script>
-    <script src="gallery.js" defer></script>
-
-    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
+  <!-- CONTACT NAVIGATION -->
   <script>
-(function () {
-    function removeGoogleLoadingLogo() {
-        document
-            .querySelectorAll(".VIpgJd-ZVi9od-aZ2wEe-wOHMyf")
-            .forEach(function (element) {
-                element.remove();
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const contactMenu = document.getElementById("contactMenu");
+      const contactMenuBtn = document.getElementById("contactMenuBtn");
+      const whatsappNumbers = document.getElementById("whatsappNumbers");
+      const nav = document.getElementById("nav");
+      const menuToggle = document.getElementById("menuToggle");
+
+      function closeMenus() {
+        contactMenu?.classList.remove("active", "open");
+        contactMenuBtn?.setAttribute("aria-expanded", "false");
+        nav?.classList.remove("open");
+        menuToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      document.getElementById("showWhatsApp")?.addEventListener("click", function () {
+        closeMenus();
+
+        whatsappNumbers?.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      });
+
+      document.getElementById("goBooking")?.addEventListener("click", function () {
+        closeMenus();
+
+        const form = document.getElementById("bookingForm");
+
+        if (form) {
+          form.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+          setTimeout(function () {
+            document.getElementById("name")?.focus({
+              preventScroll: true
             });
-    }
+          }, 700);
+        }
+      });
 
-    removeGoogleLoadingLogo();
+      document.querySelectorAll("[data-contact-action]").forEach(function (button) {
+        button.addEventListener("click", function () {
 
-    const observer = new MutationObserver(function () {
-        removeGoogleLoadingLogo();
+          const action = button.dataset.contactAction;
+          closeMenus();
+
+          if (action === "whatsapp") {
+            whatsappNumbers?.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+          }
+
+          if (action === "booking") {
+            const form = document.getElementById("bookingForm");
+
+            form?.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+
+            setTimeout(function () {
+              document.getElementById("name")?.focus({
+                preventScroll: true
+              });
+            }, 700);
+          }
+        });
+      });
+
     });
+  </script>
 
-    observer.observe(document.documentElement, {
+  <!-- GOOGLE TRANSLATE -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "en",
+          includedLanguages: "ar,fr,de,es,it,ru,zh-CN",
+          autoDisplay: false
+        },
+        "google_translate_element"
+      );
+    }
+  </script>
+
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- REMOVE GOOGLE TRANSLATE BANNER -->
+  <script>
+    (function () {
+
+      function removeGoogleLoadingLogo() {
+        document
+          .querySelectorAll(".VIpgJd-ZVi9od-aZ2wEe-wOHMyf")
+          .forEach(function (element) {
+            element.remove();
+          });
+      }
+
+      removeGoogleLoadingLogo();
+
+      const observer = new MutationObserver(function () {
+        removeGoogleLoadingLogo();
+      });
+
+      observer.observe(document.documentElement, {
         childList: true,
         subtree: true
-    });
-})();
-</script>
-
-    <!-- ======================================
-     PHARAOH EGYPT - REAL 3D GUARDIAN
-======================================= -->
-
-    <script type="module">
-      import * as THREE from "three";
-      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-
-      document.addEventListener("DOMContentLoaded", () => {
-        const container = document.getElementById("guardian3D");
-        const particlesContainer = document.getElementById("guardianParticles");
-
-        if (!container) {
-          console.error("لم يتم العثور على guardian3D");
-          return;
-        }
-
-        // المشهد
-        const scene = new THREE.Scene();
-
-        // الكاميرا
-        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-        camera.position.set(0, 0, 7.5);
-
-        // المحرك
-        const renderer = new THREE.WebGLRenderer({
-          alpha: true,
-          antialias: true,
-          powerPreference: "high-performance",
-        });
-
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 2.2;
-        renderer.setClearColor(0x000000, 0);
-
-        container.appendChild(renderer.domElement);
-
-        // الإضاءة
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x30200c, 2.2));
-        scene.add(new THREE.AmbientLight(0xffffff, 2.5));
-        const goldLight = new THREE.PointLight(0xffd36a, 130, 25);
-        goldLight.position.set(2, 3, 5);
-        scene.add(goldLight);
-
-        const blueLight = new THREE.PointLight(0x00cfff, 65, 16);
-        blueLight.position.set(-4, 1, 3);
-        scene.add(blueLight);
-
-        const fireLight = new THREE.PointLight(0xff4b12, 55, 15);
-        fireLight.position.set(0, -2, -3);
-        scene.add(fireLight);
-
-        const rimLight = new THREE.DirectionalLight(0xffe2a0, 3);
-        rimLight.position.set(-3, 5, -5);
-        scene.add(rimLight);
-
-        const frontLight = new THREE.DirectionalLight(0xffffff, 2.5);
-        frontLight.position.set(0, 2, 7);
-        scene.add(frontLight);
-
-        // مجموعة الحارس
-        const guardian = new THREE.Group();
-        scene.add(guardian);
-
-        let mixer = null;
-        let modelLoaded = false;
-
-        // تحميل المجسم الحقيقي
-        const loader = new GLTFLoader();
-
-        loader.load(
-          "./images/guardian.glb",
-
-          (gltf) => {
-            const model = gltf.scene;
-            guardian.add(model);
-
-            // حساب أبعاد المجسم ومركزه
-            const bounds = new THREE.Box3().setFromObject(model);
-            const size = bounds.getSize(new THREE.Vector3());
-            const center = bounds.getCenter(new THREE.Vector3());
-
-            const maxDimension = Math.max(size.x, size.y, size.z);
-
-            // تصغير وتوسيط المجسم بدقة
-            if (maxDimension > 0) {
-              const scale = 4 / maxDimension;
-
-              model.scale.setScalar(scale);
-
-              model.position.set(
-                -center.x * scale,
-                -center.y * scale,
-                -center.z * scale,
-              );
-            }
-
-            // تحسين الإضاءة دون استبدال خامات المجسم
-            model.traverse((child) => {
-              if (!child.isMesh) return;
-
-              child.castShadow = true;
-              child.receiveShadow = true;
-
-              const materials = Array.isArray(child.material)
-                ? child.material
-                : [child.material];
-
-              materials.forEach((material) => {
-                if (!material) return;
-
-                if (material.emissive) {
-                  material.emissiveIntensity = Math.max(
-                    material.emissiveIntensity || 0,
-                    0.12,
-                  );
-                }
-
-                material.needsUpdate = true;
-              });
-            });
-
-            // تشغيل حركات الملف إن وجدت
-            if (gltf.animations && gltf.animations.length > 0) {
-              mixer = new THREE.AnimationMixer(model);
-
-              gltf.animations.forEach((clip) => {
-                mixer.clipAction(clip).play();
-              });
-            }
-
-            modelLoaded = true;
-
-            console.log("تم تحميل الحارس المصري بنجاح");
-            console.log("أبعاد المجسم:", size);
-            console.log("عدد الحركات:", gltf.animations.length);
-          },
-
-          (progress) => {
-            if (progress.total > 0) {
-              const percentage = Math.round(
-                (progress.loaded / progress.total) * 100,
-              );
-
-              console.log("تحميل الحارس:", percentage + "%");
-            }
-          },
-
-          (error) => {
-            console.error("فشل تحميل guardian.glb:", error);
-          },
-        );
-
-        // شرارات النار
-        if (particlesContainer) {
-          particlesContainer.innerHTML = "";
-
-          for (let i = 0; i < 35; i++) {
-            const particle = document.createElement("span");
-
-            particle.className = "guardian-particle";
-            particle.style.left = Math.random() * 100 + "%";
-
-            particle.style.setProperty(
-              "--duration",
-              2 + Math.random() * 3 + "s",
-            );
-
-            particle.style.setProperty("--delay", -Math.random() * 5 + "s");
-
-            particle.style.setProperty(
-              "--drift",
-              (Math.random() - 0.5) * 120 + "px",
-            );
-
-            particlesContainer.appendChild(particle);
-          }
-        }
-
-        // حركة الماوس واللمس
-        let targetX = 0;
-        let targetY = 0;
-        let currentX = 0;
-        let currentY = 0;
-
-        window.addEventListener("pointermove", (event) => {
-          const rect = container.getBoundingClientRect();
-
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-
-          targetX = THREE.MathUtils.clamp((x - 0.5) * 2, -1, 1);
-          targetY = THREE.MathUtils.clamp((y - 0.5) * 2, -1, 1);
-        });
-
-        window.addEventListener("pointerout", (event) => {
-          if (!event.relatedTarget) {
-            targetX = 0;
-            targetY = 0;
-          }
-        });
-
-        // ضبط الكاميرا
-        function updateCamera() {
-          const mobile = window.innerWidth <= 600;
-
-          camera.fov = mobile ? 42 : 35;
-          camera.position.set(0, 0, mobile ? 8.5 : 7.5);
-          camera.lookAt(0, 0, 0);
-          camera.updateProjectionMatrix();
-        }
-
-        // ضبط الحجم
-        function resize() {
-          const width = container.clientWidth;
-          const height = container.clientHeight;
-
-          if (!width || !height) return;
-
-          camera.aspect = width / height;
-          updateCamera();
-
-          renderer.setSize(width, height);
-        }
-
-        const observer = new ResizeObserver(resize);
-        observer.observe(container);
-
-        window.addEventListener("resize", resize);
-        resize();
-
-        // الحركة الرئيسية
-        const clock = new THREE.Clock();
-
-        function animate() {
-          requestAnimationFrame(animate);
-
-          const delta = clock.getDelta();
-          const time = clock.elapsedTime;
-
-          currentX += (targetX - currentX) * 0.055;
-          currentY += (targetY - currentY) * 0.055;
-
-          if (modelLoaded) {
-            guardian.rotation.y = currentX * 0.5;
-            guardian.rotation.x = -currentY * 0.15;
-
-            guardian.position.y = Math.sin(time * 1.3) * 0.035;
-
-            if (mixer) {
-              mixer.update(delta);
-            }
-          }
-
-          // حركة الإضاءة
-          goldLight.position.x = Math.sin(time * 0.7) * 3;
-          blueLight.position.y = Math.cos(time * 0.8) * 2;
-          fireLight.position.x = Math.sin(time * 1.1) * 2;
-
-          renderer.render(scene, camera);
-        }
-
-        animate();
       });
-    </script>
 
-    <style>
-      .guardian-scene {
-        position: absolute;
-        left: 60%;
-        top: 60%;
-        transform: translateY(-50%);
-        width: min(43vw, 540px);
-        height: min(82vh, 720px);
-        z-index: 5;
-        pointer-events: none;
-      }
+    })();
+  </script>
 
-      #guardian3D,
-      #guardian3D canvas {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
+  <!-- REAL 3D GUARDIAN - GLB MODEL -->
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-      @media (max-width: 768px) {
-        .guardian-scene {
-          width: 80vw;
-          height: 52vh;
-          left: -9%;
-          top: 62%;
-        }
-      }
-    </style>
-
-    <script type="module">
-      import * as THREE from "three";
+    document.addEventListener("DOMContentLoaded", function () {
 
       const container = document.getElementById("guardian3D");
+      const particlesContainer = document.getElementById("guardianParticles");
 
       if (!container) {
-        console.error("guardian3D not found");
-      } else {
-        const scene = new THREE.Scene();
-
-        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-        camera.position.set(0, 2.2, 10);
-        camera.lookAt(0, 2.2, 0);
-
-        const renderer = new THREE.WebGLRenderer({
-          alpha: true,
-          antialias: true,
-        });
-
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.35;
-
-        container.appendChild(renderer.domElement);
-
-        // الإضاءة
-        scene.add(new THREE.AmbientLight(0xffffff, 1.8));
-
-        const goldLight = new THREE.DirectionalLight(0xffc45b, 4);
-        goldLight.position.set(4, 7, 5);
-        scene.add(goldLight);
-
-        const blueLight = new THREE.PointLight(0x00cfff, 20, 15);
-        blueLight.position.set(-3, 3, 4);
-        scene.add(blueLight);
-
-        const backLight = new THREE.PointLight(0xff6b19, 16, 15);
-        backLight.position.set(0, 5, -4);
-        scene.add(backLight);
-
-        // الخامات
-        const gold = new THREE.MeshStandardMaterial({
-          color: 0xd6a334,
-          metalness: 0.85,
-          roughness: 0.25,
-        });
-
-        const brightGold = new THREE.MeshStandardMaterial({
-          color: 0xffdc80,
-          metalness: 0.9,
-          roughness: 0.18,
-        });
-
-        const black = new THREE.MeshStandardMaterial({
-          color: 0x101522,
-          metalness: 0.72,
-          roughness: 0.3,
-        });
-
-        const dark = new THREE.MeshStandardMaterial({
-          color: 0x050914,
-          metalness: 0.5,
-          roughness: 0.4,
-        });
-
-        const blue = new THREE.MeshBasicMaterial({
-          color: 0x00eaff,
-        });
-
-        const group = new THREE.Group();
-        scene.add(group);
-
-        function sphere(parent, x, y, z, sx, sy, sz, material) {
-          const mesh = new THREE.Mesh(
-            new THREE.SphereGeometry(1, 32, 24),
-            material,
-          );
-          mesh.position.set(x, y, z);
-          mesh.scale.set(sx, sy, sz);
-          parent.add(mesh);
-          return mesh;
-        }
-
-        function cylinder(parent, x, y, z, r1, r2, h, material) {
-          const mesh = new THREE.Mesh(
-            new THREE.CylinderGeometry(r1, r2, h, 24),
-            material,
-          );
-          mesh.position.set(x, y, z);
-          parent.add(mesh);
-          return mesh;
-        }
-
-        function box(parent, x, y, z, sx, sy, sz, material) {
-          const mesh = new THREE.Mesh(
-            new THREE.BoxGeometry(sx, sy, sz),
-            material,
-          );
-          mesh.position.set(x, y, z);
-          parent.add(mesh);
-          return mesh;
-        }
-
-        // الجسم الرئيسي
-        const body = new THREE.Group();
-        group.add(body);
-
-        // الأرجل
-        for (const side of [-1, 1]) {
-          const leg = new THREE.Group();
-          leg.position.set(side * 0.48, 0.9, 0);
-          body.add(leg);
-
-          cylinder(leg, 0, -0.15, 0, 0.24, 0.3, 1.25, black);
-          sphere(leg, 0, -0.72, 0.12, 0.32, 0.18, 0.48, gold);
-
-          box(leg, 0, 0.25, 0.02, 0.55, 0.13, 0.56, gold);
-        }
-
-        // الحذاء الملكي
-        for (const side of [-1, 1]) {
-          sphere(body, side * 0.48, 0.12, 0.2, 0.34, 0.15, 0.5, brightGold);
-        }
-
-        // الدرع والصدر
-        sphere(body, 0, 2.65, 0, 0.88, 1.05, 0.46, black);
-        sphere(body, 0, 2.75, 0.36, 0.69, 0.72, 0.17, gold);
-        sphere(body, 0, 2.78, 0.48, 0.57, 0.57, 0.09, black);
-
-        // زخرفة صدرية
-        sphere(body, 0, 2.75, 0.58, 0.23, 0.3, 0.07, brightGold);
-
-        // خطوط الدرع
-        for (let i = -2; i <= 2; i++) {
-          box(body, i * 0.2, 2.35, 0.48, 0.055, 0.48, 0.055, brightGold);
-        }
-
-        // حزام
-        cylinder(body, 0, 1.85, 0, 0.65, 0.7, 0.22, gold);
-
-        box(body, 0, 1.83, 0.62, 0.28, 0.3, 0.08, brightGold);
-
-        // الذراعان
-        for (const side of [-1, 1]) {
-          const arm = new THREE.Group();
-          arm.position.set(side * 0.92, 2.95, 0);
-          body.add(arm);
-
-          sphere(arm, 0, -0.35, 0, 0.25, 0.48, 0.28, black);
-          sphere(arm, side * 0.04, -0.78, 0, 0.21, 0.35, 0.23, gold);
-          sphere(arm, 0, -1.05, 0.05, 0.19, 0.23, 0.21, dark);
-
-          cylinder(arm, 0, -0.45, 0.1, 0.29, 0.28, 0.15, brightGold);
-        }
-
-        // الرقبة
-        cylinder(body, 0, 3.55, 0, 0.34, 0.43, 0.5, gold);
-
-        // الرأس
-        const head = new THREE.Group();
-        head.position.set(0, 4.25, 0);
-        body.add(head);
-
-        // رأس ابن آوى
-        sphere(head, 0, 0, 0, 0.48, 0.65, 0.43, dark);
-
-        // الخطم الطويل
-        sphere(head, 0, -0.35, 0.38, 0.29, 0.25, 0.57, black);
-
-        // الأنف
-        sphere(head, 0, -0.3, 0.88, 0.16, 0.12, 0.14, gold);
-
-        // الأذنان
-        for (const side of [-1, 1]) {
-          const ear = new THREE.Mesh(
-            new THREE.ConeGeometry(0.2, 1.05, 4),
-            black,
-          );
-          ear.position.set(side * 0.32, 0.85, 0);
-          ear.rotation.z = side * -0.12;
-          head.add(ear);
-
-          const inner = sphere(
-            head,
-            side * 0.32,
-            0.78,
-            0.13,
-            0.09,
-            0.35,
-            0.045,
-            gold,
-          );
-        }
-
-        // العيون المضيئة
-        for (const side of [-1, 1]) {
-          sphere(head, side * 0.29, 0.05, 0.36, 0.13, 0.11, 0.09, gold);
-
-          const eye = sphere(
-            head,
-            side * 0.29,
-            0.05,
-            0.44,
-            0.07,
-            0.055,
-            0.045,
-            blue,
-          );
-        }
-
-        // التاج
-        cylinder(head, 0, 0.56, 0, 0.48, 0.4, 0.18, gold);
-
-        const crown = new THREE.Mesh(
-          new THREE.ConeGeometry(0.42, 0.55, 8),
-          brightGold,
-        );
-        crown.position.set(0, 0.85, 0);
-        head.add(crown);
-
-        // قرص الشمس خلف الرأس
-        const sun = new THREE.Mesh(
-          new THREE.TorusGeometry(0.48, 0.07, 16, 64),
-          brightGold,
-        );
-        sun.position.set(0, 0.65, -0.35);
-        head.add(sun);
-
-        // زخارف ذهبية على الجسم
-        for (let i = 0; i < 5; i++) {
-          const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(0.32 + i * 0.035, 0.025, 8, 32),
-            gold,
-          );
-          ring.position.set(0, 2.25 - i * 0.13, 0.48);
-          body.add(ring);
-        }
-
-        // عباءة خلفية
-        const cape = new THREE.Mesh(new THREE.ConeGeometry(0.9, 2.1, 4), black);
-        cape.position.set(0, 2.1, -0.48);
-        cape.rotation.x = -Math.PI;
-        body.add(cape);
-
-        // منصة ذهبية
-        cylinder(group, 0, -0.05, 0, 1.1, 1.1, 0.18, gold);
-        cylinder(group, 0, -0.17, 0, 0.95, 1.05, 0.12, black);
-
-        // جزيئات مضيئة
-        const particles = new THREE.Group();
-        scene.add(particles);
-
-        for (let i = 0; i < 45; i++) {
-          const p = new THREE.Mesh(
-            new THREE.SphereGeometry(0.025 + Math.random() * 0.035, 8, 8),
-            new THREE.MeshBasicMaterial({
-              color: i % 2 ? 0xffc34c : 0x00dfff,
-            }),
-          );
-
-          p.position.set(
-            (Math.random() - 0.5) * 3,
-            Math.random() * 6,
-            (Math.random() - 0.5) * 1.5,
-          );
-
-          particles.add(p);
-        }
-
-        let mx = 0;
-        let my = 0;
-        let rx = 0;
-        let ry = 0;
-
-        window.addEventListener("pointermove", (e) => {
-          mx = (e.clientX / innerWidth - 0.5) * 2;
-          my = (e.clientY / innerHeight - 0.5) * 2;
-        });
-
-        function resize() {
-          const w = container.clientWidth;
-          const h = container.clientHeight;
-          if (!w || !h) return;
-
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        }
-
-        new ResizeObserver(resize).observe(container);
-        resize();
-
-        const clock = new THREE.Clock();
-
-        function animate() {
-          requestAnimationFrame(animate);
-
-          const t = clock.getElapsedTime();
-
-          rx += (-my * 0.12 - rx) * 0.045;
-          ry += (mx * 0.35 - ry) * 0.045;
-
-          group.rotation.y = ry;
-          group.rotation.x = rx;
-          group.position.y = Math.sin(t * 1.2) * 0.07;
-
-          head.rotation.y = Math.sin(t * 0.7) * 0.04;
-
-          particles.children.forEach((p, i) => {
-            p.position.y += Math.sin(t + i) * 0.0015;
-            p.position.x += Math.cos(t * 0.5 + i) * 0.001;
-          });
-
-          blueLight.position.x = Math.sin(t) * 3;
-          goldLight.position.x = Math.cos(t * 0.6) * 3;
-
-          renderer.render(scene, camera);
-        }
-
-        animate();
-
-        console.log("Anubis Guardian initialized");
+        console.error("guardian3D element was not found.");
+        return;
       }
-    </script>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const toggle = document.getElementById("menuToggle");
-        const nav = document.getElementById("nav");
 
-        if (!toggle || !nav) return;
+      const scene = new THREE.Scene();
 
-        // القائمة مغلقة عند البداية
-        nav.classList.remove("open");
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+      camera.position.set(0, 0, 7.5);
 
-        toggle.addEventListener("click", () => {
-          const opened = nav.classList.toggle("open");
-
-          toggle.setAttribute("aria-expanded", opened);
-          toggle.setAttribute(
-            "aria-label",
-            opened ? "إغلاق القائمة" : "فتح القائمة",
-          );
-        });
-
-        nav.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            nav.classList.remove("open");
-            toggle.setAttribute("aria-expanded", "false");
-          });
-        });
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance"
       });
-    </script>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const sparks = document.getElementById("fireSparks");
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 2.2;
+      renderer.setClearColor(0x000000, 0);
 
-  if (!sparks) return;
+      container.appendChild(renderer.domElement);
 
-  for (let i = 0; i < 65; i++) {
-    const spark = document.createElement("span");
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x30200c, 2.2));
+      scene.add(new THREE.AmbientLight(0xffffff, 2.5));
 
-    spark.style.left = Math.random() * 100 + "%";
-    spark.style.setProperty(
-      "--duration",
-      2 + Math.random() * 4 + "s"
-    );
-    spark.style.setProperty(
-      "--delay",
-      -Math.random() * 5 + "s"
-    );
-    spark.style.setProperty(
-      "--drift",
-      (Math.random() - .5) * 180 + "px"
-    );
+      const goldLight = new THREE.PointLight(0xffd36a, 130, 25);
+      goldLight.position.set(2, 3, 5);
+      scene.add(goldLight);
 
-    sparks.appendChild(spark);
-  }
-});
-</script>
+      const blueLight = new THREE.PointLight(0x00cfff, 65, 16);
+      blueLight.position.set(-4, 1, 3);
+      scene.add(blueLight);
 
-<script>
-(() => {
-  const sparks = document.getElementById("introSparks");
-  if (!sparks) return;
+      const fireLight = new THREE.PointLight(0xff4b12, 55, 15);
+      fireLight.position.set(0, -2, -3);
+      scene.add(fireLight);
 
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement("span");
-    s.style.left = Math.random() * 100 + "%";
-    s.style.animationDelay = Math.random() * 2 + "s";
-    s.style.animationDuration = (1 + Math.random() * 2) + "s";
-    sparks.appendChild(s);
-  }
-})();
+      const rimLight = new THREE.DirectionalLight(0xffe2a0, 3);
+      rimLight.position.set(-3, 5, -5);
+      scene.add(rimLight);
 
-</script>
-<footer class="social-footer">
+      const frontLight = new THREE.DirectionalLight(0xffffff, 2.5);
+      frontLight.position.set(0, 2, 7);
+      scene.add(frontLight);
 
-  <h3>Follow us and get in touch with us</h3>
+      const guardian = new THREE.Group();
+      scene.add(guardian);
 
-  <div class="social-links">
+      let mixer = null;
+      let modelLoaded = false;
 
-    <!-- Facebook -->
-    <a href="https://www.facebook.com/profile.php?id=61596766145240"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Facebook">
-      <i class="fa-brands fa-facebook"></i>
-    </a>
+      const loader = new GLTFLoader();
 
-    <!-- WhatsApp -->
-    <a href="https://wa.me/201028348346"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="WhatsApp">
-      <i class="fa-brands fa-whatsapp"></i>
-    </a>
+      loader.load(
+        "./images/guardian.glb",
 
-    <!-- Instagram -->
-    <a href="https://www.instagram.com/YOUR_USERNAME/"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Instagram">
-      <i class="fa-brands fa-instagram"></i>
-    </a>
+        function (gltf) {
 
-  </div>
+          const model = gltf.scene;
+          guardian.add(model);
 
-  <p>© 2026 PHARAOH EGYPT | All Rights Reserved</p>
+          const bounds = new THREE.Box3().setFromObject(model);
+          const size = bounds.getSize(new THREE.Vector3());
+          const center = bounds.getCenter(new THREE.Vector3());
 
-</footer>
-  </body>
+          const maxDimension = Math.max(size.x, size.y, size.z);
+
+          if (maxDimension > 0) {
+            const scale = 4 / maxDimension;
+
+            model.scale.setScalar(scale);
+
+            model.position.set(
+              -center.x * scale,
+              -center.y * scale,
+              -center.z * scale
+            );
+          }
+
+          model.traverse(function (child) {
+
+            if (!child.isMesh) return;
+
+            child.castShadow = true;
+            child.receiveShadow = true;
+
+            const materials = Array.isArray(child.material)
+              ? child.material
+              : [child.material];
+
+            materials.forEach(function (material) {
+
+              if (!material) return;
+
+              if (material.emissive) {
+                material.emissiveIntensity = Math.max(
+                  material.emissiveIntensity || 0,
+                  0.12
+                );
+              }
+
+              material.needsUpdate = true;
+            });
+
+          });
+
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(model);
+
+            gltf.animations.forEach(function (clip) {
+              mixer.clipAction(clip).play();
+            });
+          }
+
+          modelLoaded = true;
+
+          console.log("Egyptian Guardian loaded successfully.");
+          console.log("Model dimensions:", size);
+          console.log("Animation count:", gltf.animations.length);
+
+        },
+
+        function (progress) {
+          if (progress.total > 0) {
+            const percentage = Math.round(
+              (progress.loaded / progress.total) * 100
+            );
+
+            console.log("Guardian loading:", percentage + "%");
+          }
+        },
+
+        function (error) {
+          console.error("Failed to load guardian.glb:", error);
+        }
+      );
+
+      /* FIRE PARTICLES */
+      if (particlesContainer) {
+
+        particlesContainer.innerHTML = "";
+
+        for (let i = 0; i < 35; i++) {
+
+          const particle = document.createElement("span");
+
+          particle.className = "guardian-particle";
+          particle.style.left = Math.random() * 100 + "%";
+
+          particle.style.setProperty(
+            "--duration",
+            2 + Math.random() * 3 + "s"
+          );
+
+          particle.style.setProperty(
+            "--delay",
+            -Math.random() * 5 + "s"
+          );
+
+          particle.style.setProperty(
+            "--drift",
+            (Math.random() - 0.5) * 120 + "px"
+          );
+
+          particlesContainer.appendChild(particle);
+        }
+      }
+
+      /* MOUSE MOVEMENT */
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      window.addEventListener("pointermove", function (event) {
+
+        const rect = container.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        targetX = THREE.MathUtils.clamp((x - 0.5) * 2, -1, 1);
+        targetY = THREE.MathUtils.clamp((y - 0.5) * 2, -1, 1);
+
+      });
+
+      window.addEventListener("pointerout", function (event) {
+        if (!event.relatedTarget) {
+          targetX = 0;
+          targetY = 0;
+        }
+      });
+
+      /* CAMERA */
+      function updateCamera() {
+
+        const mobile = window.innerWidth <= 600;
+
+        camera.fov = mobile ? 42 : 35;
+        camera.position.set(0, 0, mobile ? 8.5 : 7.5);
+        camera.lookAt(0, 0, 0);
+        camera.updateProjectionMatrix();
+      }
+
+      /* RESIZE */
+      function resize() {
+
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        if (!width || !height) return;
+
+        camera.aspect = width / height;
+        updateCamera();
+
+        renderer.setSize(width, height);
+      }
+
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(container);
+
+      window.addEventListener("resize", resize);
+      resize();
+
+      /* ANIMATION */
+      const clock = new THREE.Clock();
+
+      function animate() {
+
+        requestAnimationFrame(animate);
+
+        const delta = clock.getDelta();
+        const time = clock.elapsedTime;
+
+        currentX += (targetX - currentX) * 0.055;
+        currentY += (targetY - currentY) * 0.055;
+
+        if (modelLoaded) {
+
+          guardian.rotation.y = currentX * 0.5;
+          guardian.rotation.x = -currentY * 0.15;
+
+          guardian.position.y = Math.sin(time * 1.3) * 0.035;
+
+          if (mixer) {
+            mixer.update(delta);
+          }
+        }
+
+        goldLight.position.x = Math.sin(time * 0.7) * 3;
+        blueLight.position.y = Math.cos(time * 0.8) * 2;
+        fireLight.position.x = Math.sin(time * 1.1) * 2;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+    });
+  </script>
+
+  <!-- MOBILE MENU -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const toggle = document.getElementById("menuToggle");
+      const nav = document.getElementById("nav");
+
+      if (!toggle || !nav) return;
+
+      nav.classList.remove("open");
+
+      toggle.addEventListener("click", function () {
+
+        const opened = nav.classList.toggle("open");
+
+        toggle.setAttribute("aria-expanded", String(opened));
+
+        toggle.setAttribute(
+          "aria-label",
+          opened ? "Close menu" : "Open menu"
+        );
+
+      });
+
+      nav.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+
+        });
+
+      });
+
+    });
+  </script>
+
+  <!-- INTRO SPARKS -->
+  <script>
+    (function () {
+
+      const sparks = document.getElementById("introSparks");
+
+      if (!sparks) return;
+
+      for (let i = 0; i < 70; i++) {
+
+        const spark = document.createElement("span");
+
+        spark.style.left = Math.random() * 100 + "%";
+        spark.style.animationDelay = Math.random() * 2 + "s";
+        spark.style.animationDuration = (1 + Math.random() * 2) + "s";
+
+        sparks.appendChild(spark);
+      }
+
+    })();
+  </script>
+
+</body>
 </html>
