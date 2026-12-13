@@ -2,15 +2,48 @@
 
 /* =========================================
    PHARAOH EGYPT - MAIN SCRIPT
-   Language + Booking + Theme + Menu + Contact
-   Floating Clock + Governorates
+   English Default + Booking + Theme + Menu
+   Contact + Floating Clock + Governorates
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (selector) => document.querySelector(selector);
 
   // =====================================
-  // الساعة القديمة في HTML
+  // FORCE ENGLISH LANGUAGE
+  // =====================================
+
+  function getGoogleLanguage() {
+    return "en";
+  }
+
+  function pharaohCurrentLanguage() {
+    return "en";
+  }
+
+  function applyLanguageDirection() {
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+
+    document.body.classList.add("ltr");
+    document.body.classList.remove("rtl");
+
+    try {
+      localStorage.setItem("pharaoh_language", "en");
+    } catch (error) {
+      console.warn("Could not save language setting.", error);
+    }
+
+    updateEgyptDateTime();
+    updateFloatingClock();
+
+    if (window.pharaohUpdateDestinationLanguage) {
+      window.pharaohUpdateDestinationLanguage();
+    }
+  }
+
+  // =====================================
+  // OLD HTML CLOCK
   // =====================================
 
   const datetimeWidget = document.getElementById("datetimeWidget");
@@ -26,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showButton.id = "showDateTime";
       showButton.type = "button";
       showButton.textContent = "🕒";
-      showButton.title = "إظهار الساعة";
+      showButton.title = "Show clock";
       showButton.className = "datetime-show-btn";
 
       document.body.appendChild(showButton);
@@ -39,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // ظهور العناصر أثناء التمرير
+  // REVEAL ELEMENTS ON SCROLL
   // =====================================
 
   const revealElements = document.querySelectorAll(".reveal");
@@ -70,38 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // قراءة اللغة من Google Translate
-  // =====================================
-
-  function getGoogleLanguage() {
-    const googleSelect = $(".goog-te-combo");
-
-    if (googleSelect?.value) {
-      return googleSelect.value;
-    }
-
-    try {
-      const translateCookie = document.cookie
-        .split(";")
-        .find((cookie) => cookie.trim().startsWith("googtrans="));
-
-      if (translateCookie) {
-        const value = decodeURIComponent(
-          translateCookie.trim().split("=").slice(1).join("="),
-        );
-
-        const parts = value.split("/");
-        return parts[parts.length - 1] || "ar";
-      }
-    } catch (error) {
-      console.log("Language detection error:", error);
-    }
-
-    return "ar";
-  }
-
-  // =====================================
-  // الساعة والتاريخ الدائري العائم
+  // FLOATING ANALOG CLOCK
   // =====================================
 
   function createFloatingClock() {
@@ -128,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
         text-align: center;
         font-family: inherit;
         transition: opacity .3s ease, transform .3s ease;
+        display:none;
       }
 
       #pharaoh-floating-clock .clock-title {
@@ -311,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     clock.innerHTML = `
       <button type="button" class="clock-hide"
-        aria-label="إخفاء الساعة" title="إخفاء الساعة">×</button>
+        aria-label="Hide clock" title="Hide clock">×</button>
 
       <div class="clock-title">PHARAOH EGYPT</div>
 
@@ -335,8 +338,8 @@ document.addEventListener("DOMContentLoaded", () => {
     showButton.id = "pharaoh-clock-show";
     showButton.type = "button";
     showButton.textContent = "◷";
-    showButton.title = "إظهار الساعة";
-    showButton.setAttribute("aria-label", "إظهار الساعة");
+    showButton.title = "Show clock";
+    showButton.setAttribute("aria-label", "Show clock");
 
     document.body.appendChild(clock);
     document.body.appendChild(showButton);
@@ -375,10 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
     minuteHand.style.transform = `rotate(${minuteAngle}deg)`;
     hourHand.style.transform = `rotate(${hourAngle}deg)`;
 
-    const language = getGoogleLanguage();
-
-    const locale =
-      language === "ar" ? "ar-EG" : language === "en" ? "en-GB" : language;
+    const locale = "en-GB";
 
     if (digital) {
       digital.textContent = now.toLocaleTimeString(locale, {
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateFloatingClock, 1000);
 
   // =====================================
-  // تحديث التاريخ والوقت القديمين
+  // UPDATE OLD DATE AND TIME
   // =====================================
 
   function updateEgyptDateTime() {
@@ -414,10 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!dateElement && !timeElement) return;
 
     const now = new Date();
-    const language = getGoogleLanguage();
-
-    const locale =
-      language === "ar" ? "ar-EG" : language === "en" ? "en-GB" : language;
+    const locale = "en-GB";
 
     if (dateElement) {
       dateElement.textContent = now.toLocaleDateString(locale, {
@@ -442,39 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateEgyptDateTime, 1000);
 
   // =====================================
-  // اتجاه الصفحة حسب اللغة
-  // =====================================
-
-  function applyLanguageDirection() {
-    const language = getGoogleLanguage();
-
-    const rtlLanguages = ["ar", "fa", "ur", "he", "ps", "sd", "ug", "yi"];
-
-    const isRTL = rtlLanguages.includes(language);
-
-    document.documentElement.lang = language;
-    document.documentElement.dir = isRTL ? "rtl" : "ltr";
-
-    // Share the selected language with the standalone Tourism Gallery.
-    try {
-      localStorage.setItem("pharaoh_language", language === "en" ? "en" : "ar");
-    } catch (error) {
-      console.warn("Could not save shared language setting.", error);
-    }
-
-    document.body.classList.toggle("ltr", !isRTL);
-    document.body.classList.toggle("rtl", isRTL);
-
-    updateEgyptDateTime();
-    updateFloatingClock();
-
-    if (window.pharaohUpdateDestinationLanguage) {
-      window.pharaohUpdateDestinationLanguage();
-    }
-  }
-
-  // =====================================
-  // متابعة تغيير اللغة
+  // WATCH GOOGLE TRANSLATE
   // =====================================
 
   function watchGoogleTranslate() {
@@ -485,10 +450,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     googleSelect.dataset.pharaohReady = "true";
+    googleSelect.value = "en";
 
     googleSelect.addEventListener("change", () => {
-      setTimeout(applyLanguageDirection, 300);
-      setTimeout(applyLanguageDirection, 1000);
+      googleSelect.value = "en";
+      applyLanguageDirection();
     });
   }
 
@@ -504,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
   watchGoogleTranslate();
 
   // =====================================
-  // شاشة التحميل
+  // LOADING SCREEN
   // =====================================
 
   function hideLoader() {
@@ -520,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // السنة الحالية
+  // CURRENT YEAR
   // =====================================
 
   const year = $("#year");
@@ -530,7 +496,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // القائمة الرئيسية
+  // MAIN MENU
   // =====================================
 
   const menuBtn = $("#menuBtn");
@@ -549,7 +515,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // نظام التواصل
+  // CONTACT SYSTEM
   // =====================================
 
   const contactWrapper = $(".contact-menu-wrapper");
@@ -557,11 +523,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactMenu = $("#contactMenu");
 
   const showWhatsApp = $("#showWhatsApp");
+  const whatsappNumbers = $("#whatsappNumbers");
   const goBooking = $("#goBooking");
 
   function closeContactMenu() {
     contactWrapper?.classList.remove("active");
     contactMenuBtn?.setAttribute("aria-expanded", "false");
+    whatsappNumbers?.classList.remove("show");
   }
 
   if (contactWrapper && contactMenuBtn && contactMenu) {
@@ -571,6 +539,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const isOpen = contactWrapper.classList.toggle("active");
 
       contactMenuBtn.setAttribute("aria-expanded", String(isOpen));
+
+      if (!isOpen) {
+        whatsappNumbers?.classList.remove("show");
+      }
     });
 
     document.addEventListener("click", (event) => {
@@ -578,7 +550,48 @@ document.addEventListener("DOMContentLoaded", () => {
         closeContactMenu();
       }
     });
+
+    // إخفاء أرقام الواتساب عند الخروج من القائمة بالكامل
+    contactWrapper.addEventListener("mouseleave", () => {
+      whatsappNumbers?.classList.remove("show");
+    });
   }
+
+  // =====================================
+  // SHOW WHATSAPP NUMBERS ON HOVER
+  // =====================================
+
+  if (showWhatsApp && whatsappNumbers) {
+    // الكمبيوتر: إظهار الأرقام عند الوقوف على الزر
+    showWhatsApp.addEventListener("mouseenter", () => {
+      whatsappNumbers.classList.add("show");
+    });
+
+    // إبقاء الأرقام ظاهرة أثناء الوقوف عليها
+    whatsappNumbers.addEventListener("mouseenter", () => {
+      whatsappNumbers.classList.add("show");
+    });
+
+    // الموبايل: إظهار وإخفاء الأرقام بالضغط
+    showWhatsApp.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      if (window.matchMedia("(hover: none)").matches) {
+        whatsappNumbers.classList.toggle("show");
+      }
+    });
+
+    // منع إغلاق القائمة عند الضغط على أحد أرقام الواتساب
+    whatsappNumbers.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.stopPropagation();
+      });
+    });
+  }
+
+  // =====================================
+  // GO TO BOOKING
+  // =====================================
 
   function scrollToBooking() {
     closeContactMenu();
@@ -587,7 +600,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const booking = document.getElementById("booking");
 
     if (!booking) {
-      alert("لم يتم العثور على قسم الحجز في الصفحة.");
+      alert("Booking section was not found.");
       return;
     }
 
@@ -608,7 +621,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // فتح واتساب مباشرة
+  // OPEN WHATSAPP DIRECTLY FOR OTHER CONTACT BUTTONS
   // =====================================
 
   function openWhatsApp() {
@@ -618,17 +631,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open("https://wa.me/201028348346", "_blank", "noopener,noreferrer");
   }
 
-  showWhatsApp?.addEventListener("click", openWhatsApp);
-
-  // =====================================
-  // زر تعبئة البيانات
-  // =====================================
-
   goBooking?.addEventListener("click", scrollToBooking);
-
-  // =====================================
-  // أزرار التواصل الموجودة بجوار الحجز
-  // =====================================
 
   document.querySelectorAll("[data-contact-action]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -643,7 +646,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // الضغط على الساعة القديمة
+  // OLD CLOCK CLICK
   // =====================================
 
   datetimeWidget?.addEventListener("click", (event) => {
@@ -656,7 +659,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =====================================
-  // أقل تاريخ للحجز
+  // MINIMUM BOOKING DATE
   // =====================================
 
   const dateInput = $("#date");
@@ -674,7 +677,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =====================================
-  // نموذج الحجز عبر واتساب
+  // WHATSAPP BOOKING FORM
   // =====================================
 
   const bookingForm = $("#bookingForm");
@@ -682,9 +685,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (bookingForm) {
     bookingForm.addEventListener("submit", (event) => {
       event.preventDefault();
-
-      const language = getGoogleLanguage();
-      const isArabic = language === "ar";
 
       const required = [
         "name",
@@ -696,7 +696,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const missing = required.some((id) => {
         const element = document.getElementById(id);
-
         return !element || !element.value.trim();
       });
 
@@ -704,9 +703,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (missing) {
         if (formError) {
-          formError.textContent = isArabic
-            ? "من فضلك أكمل الاسم ورقم الهاتف ونوع الخدمة والمحافظة والمعلم السياحي."
-            : "Please complete your name, phone number, service type, destination and tourist attraction.";
+          formError.textContent =
+            "Please complete your name, phone number, service type, destination and tourist attraction.";
 
           formError.scrollIntoView({
             behavior: "smooth",
@@ -722,40 +720,27 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const val = (id) => {
-        const element = document.getElementById(id);
-
-        return (
-          element?.value.trim() || (isArabic ? "لم يحدد" : "Not specified")
-        );
+        return document.getElementById(id)?.value.trim() || "";
       };
 
-      const msg = isArabic
-        ? `طلب حجز جديد - PHARAOH EGYPT
+      const fields = [
+        ["Name", val("name")],
+        ["Phone", val("phone")],
+        ["Service", val("service")],
+        ["Governorate", val("destination")],
+        ["Tourist attraction", val("attraction")],
+        ["Date", val("date")],
+        ["Travelers", val("people")],
+        ["Pickup location", val("pickup")],
+        ["Additional details", val("details")],
+      ];
 
-الاسم: ${val("name")}
-الهاتف: ${val("phone")}
-البريد: ${val("email")}
-الدولة: ${val("country")}
-الخدمة: ${val("service")}
-المحافظة: ${val("destination")}
-المعلم السياحي: ${val("attraction")}
-التاريخ: ${val("date")}
-عدد المسافرين: ${val("people")}
-مكان الاستقبال: ${val("pickup")}
-تفاصيل إضافية: ${val("details")}`
-        : `New booking request - PHARAOH EGYPT
+      const msg = `New booking request - PHARAOH EGYPT
 
-Name: ${val("name")}
-Phone: ${val("phone")}
-Email: ${val("email")}
-Country: ${val("country")}
-Service: ${val("service")}
-Governorate: ${val("destination")}
-Tourist attraction: ${val("attraction")}
-Date: ${val("date")}
-Travelers: ${val("people")}
-Pickup: ${val("pickup")}
-Additional details: ${val("details")}`;
+${fields
+  .filter(([, value]) => value !== "")
+  .map(([label, value]) => `${label}: ${value}`)
+  .join("\n")}`;
 
       const whatsappURL =
         "https://wa.me/201028348346?text=" + encodeURIComponent(msg);
@@ -765,7 +750,7 @@ Additional details: ${val("details")}`;
   }
 
   // =====================================
-  // الوضع الليلي والنهاري
+  // DARK AND LIGHT MODE
   // =====================================
 
   const themeToggle = $("#themeToggle");
@@ -797,13 +782,10 @@ Additional details: ${val("details")}`;
 
       themeToggle.setAttribute(
         "aria-label",
-        isLight ? "تفعيل الوضع الداكن" : "تفعيل الوضع الفاتح",
+        isLight ? "Enable dark mode" : "Enable light mode",
       );
 
-      themeToggle.setAttribute(
-        "title",
-        isLight ? "الوضع الداكن" : "الوضع الفاتح",
-      );
+      themeToggle.setAttribute("title", isLight ? "Dark mode" : "Light mode");
     }
   }
 
@@ -825,7 +807,6 @@ Additional details: ${val("details")}`;
 
   themeToggle?.addEventListener("click", () => {
     const currentTheme = root.dataset.theme || "dark";
-
     const newTheme = currentTheme === "dark" ? "light" : "dark";
 
     applyTheme(newTheme);
@@ -844,7 +825,7 @@ Additional details: ${val("details")}`;
   });
 
   // =====================================
-  // شاشة المقدمة والفيديو
+  // INTRO VIDEO
   // =====================================
 
   const intro = $("#intro-screen");
@@ -885,13 +866,12 @@ Additional details: ${val("details")}`;
       }
     } catch (error) {
       video.muted = true;
-
       video.play().catch(() => {});
     }
   }
 
   // =====================================
-  // PHARAOH EGYPT - LIGHT NIGHT SKY
+  // PHARAOH EGYPT - NIGHT SKY
   // =====================================
 
   (() => {
@@ -926,7 +906,7 @@ Additional details: ${val("details")}`;
   })();
 
   // =========================================
-  // محافظات مصر والمعالم السياحية
+  // EGYPT GOVERNORATES AND TOURIST ATTRACTIONS
   // =========================================
 
   const pharaohEgyptPlaces = [
@@ -1221,39 +1201,7 @@ Additional details: ${val("details")}`;
   ];
 
   // =====================================
-  // قراءة اللغة الحالية للقوائم
-  // =====================================
-
-  function pharaohCurrentLanguage() {
-    try {
-      const googleSelect = document.querySelector(".goog-te-combo");
-
-      if (googleSelect?.value) {
-        return googleSelect.value;
-      }
-
-      const translateCookie = document.cookie
-        .split(";")
-        .find((cookie) => cookie.trim().startsWith("googtrans="));
-
-      if (translateCookie) {
-        const value = decodeURIComponent(
-          translateCookie.trim().split("=").slice(1).join("="),
-        );
-
-        const parts = value.split("/");
-
-        return parts[parts.length - 1] || "ar";
-      }
-    } catch (error) {
-      console.log("Could not read Google Translate language:", error);
-    }
-
-    return "ar";
-  }
-
-  // =====================================
-  // بناء قائمة المحافظات
+  // BUILD GOVERNORATE SELECT
   // =====================================
 
   function pharaohFillGovernorates() {
@@ -1261,8 +1209,6 @@ Additional details: ${val("details")}`;
     const attractionSelect = document.getElementById("attraction");
 
     if (!governorateSelect || !attractionSelect) return;
-
-    const isArabic = pharaohCurrentLanguage() === "ar";
 
     const oldGovernorate = governorateSelect.value;
     const oldAttraction = attractionSelect.value;
@@ -1272,7 +1218,7 @@ Additional details: ${val("details")}`;
     const first = document.createElement("option");
 
     first.value = "";
-    first.textContent = isArabic ? "اختر المحافظة" : "Choose a governorate";
+    first.textContent = "Choose a governorate";
 
     governorateSelect.appendChild(first);
 
@@ -1280,7 +1226,7 @@ Additional details: ${val("details")}`;
       const option = document.createElement("option");
 
       option.value = governorate.ar;
-      option.textContent = isArabic ? governorate.ar : governorate.en;
+      option.textContent = governorate.en;
 
       governorateSelect.appendChild(option);
     });
@@ -1301,7 +1247,7 @@ Additional details: ${val("details")}`;
   }
 
   // =====================================
-  // بناء قائمة المعالم السياحية
+  // BUILD TOURIST ATTRACTIONS SELECT
   // =====================================
 
   function pharaohFillAttractions(selectedPlace = "") {
@@ -1309,8 +1255,6 @@ Additional details: ${val("details")}`;
     const attractionSelect = document.getElementById("attraction");
 
     if (!governorateSelect || !attractionSelect) return;
-
-    const isArabic = pharaohCurrentLanguage() === "ar";
 
     const governorate = pharaohEgyptPlaces.find(
       (item) => item.ar === governorateSelect.value,
@@ -1322,9 +1266,7 @@ Additional details: ${val("details")}`;
       const option = document.createElement("option");
 
       option.value = "";
-      option.textContent = isArabic
-        ? "اختر المحافظة أولاً"
-        : "Choose a governorate first";
+      option.textContent = "Choose a governorate first";
 
       attractionSelect.appendChild(option);
       attractionSelect.disabled = true;
@@ -1335,9 +1277,7 @@ Additional details: ${val("details")}`;
     const first = document.createElement("option");
 
     first.value = "";
-    first.textContent = isArabic
-      ? "اختر المعلم السياحي"
-      : "Choose a tourist attraction";
+    first.textContent = "Choose a tourist attraction";
 
     attractionSelect.appendChild(first);
 
@@ -1345,7 +1285,7 @@ Additional details: ${val("details")}`;
       const option = document.createElement("option");
 
       option.value = ar;
-      option.textContent = isArabic ? ar : en;
+      option.textContent = en;
 
       attractionSelect.appendChild(option);
     });
@@ -1361,7 +1301,7 @@ Additional details: ${val("details")}`;
   }
 
   // =====================================
-  // تشغيل قوائم المحافظات والمعالم
+  // INITIALIZE GOVERNORATES AND ATTRACTIONS
   // =====================================
 
   const governorateSelect = document.getElementById("destination");
@@ -1372,8 +1312,6 @@ Additional details: ${val("details")}`;
     governorateSelect.addEventListener("change", () => {
       pharaohFillAttractions();
     });
-
-    // استقبال بيانات المحافظة والمعلم من الرابط
 
     const params = new URLSearchParams(window.location.search);
 
@@ -1419,7 +1357,7 @@ Additional details: ${val("details")}`;
   }
 
   // =====================================
-  // تحديث القوائم عند تغيير اللغة
+  // UPDATE DESTINATION LANGUAGE
   // =====================================
 
   window.pharaohUpdateDestinationLanguage = function () {
@@ -1430,7 +1368,6 @@ Additional details: ${val("details")}`;
     const oldGovernorate = governorateSelect.value;
 
     const attractionSelect = document.getElementById("attraction");
-
     const oldAttraction = attractionSelect ? attractionSelect.value : "";
 
     pharaohFillGovernorates();
@@ -1442,7 +1379,7 @@ Additional details: ${val("details")}`;
   };
 
   // =====================================
-  // تطبيق اتجاه اللغة بعد تجهيز القوائم
+  // APPLY ENGLISH AFTER INITIALIZATION
   // =====================================
 
   applyLanguageDirection();
