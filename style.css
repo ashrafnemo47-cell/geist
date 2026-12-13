@@ -4788,3 +4788,151 @@ nav a {
 .whatsapp-numbers a:hover {
     transform: translateX(-4px);
 }
+
+.contact-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contact-option:hover {
+  transform: translateY(-2px);
+  background: rgba(37, 211, 102, 0.15);
+}
+
+.contact-option:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .contact-option {
+    min-height: 52px;
+    font-size: 15px;
+  }
+}
+
+/* =====================================
+   WHATSAPP RESPONSIVE - ALL SCREENS
+===================================== */
+
+.contact-menu-wrapper {
+  position: relative;
+}
+
+#contactMenu {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#showWhatsApp {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+/* قائمة أرقام واتساب */
+#whatsappNumbers {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 280px;
+  max-width: min(90vw, 340px);
+  box-sizing: border-box;
+  z-index: 99999;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(5, 18, 40, 0.97);
+  border: 1px solid rgba(233, 183, 67, 0.45);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+  overflow-wrap: anywhere;
+}
+
+/* إظهار القائمة */
+#whatsappNumbers.show {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* أزرار الأرقام */
+#whatsappNumbers a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  transition: 0.25s ease;
+}
+
+#whatsappNumbers a:hover {
+  background: rgba(233, 183, 67, 0.2);
+  transform: translateY(-2px);
+}
+
+/* الكمبيوتر */
+@media (min-width: 769px) {
+  #whatsappNumbers {
+    left: 0;
+    right: auto;
+    width: 290px;
+  }
+}
+
+/* الموبايل */
+@media (max-width: 768px) {
+  .contact-menu-wrapper,
+  #contactMenu {
+    max-width: 100%;
+  }
+
+  #whatsappNumbers {
+    position: absolute;
+    left: 0;
+    right: auto;
+    width: min(290px, calc(100vw - 30px));
+    max-width: calc(100vw - 30px);
+    padding: 10px;
+  }
+
+  #whatsappNumbers a {
+    min-height: 48px;
+    font-size: 13px;
+  }
+}
+
+/* الشاشات الصغيرة جدًا */
+@media (max-width: 380px) {
+  #whatsappNumbers {
+    width: calc(100vw - 30px);
+    max-width: calc(100vw - 30px);
+  }
+
+  #whatsappNumbers a {
+    font-size: 12px;
+    padding: 9px;
+  }
+}
