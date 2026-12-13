@@ -4936,3 +4936,97 @@ nav a {
     padding: 9px;
   }
 }
+
+/* =====================================
+   WHATSAPP MENU - FULL RESPONSIVE FIX
+===================================== */
+
+.contact-menu-wrapper {
+  position: relative;
+  overflow: visible !important;
+}
+
+#contactMenu {
+  position: relative;
+  overflow: visible !important;
+}
+
+#whatsappNumbers {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  width: 290px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  padding: 12px;
+  z-index: 999999;
+  border-radius: 15px;
+  background: #07152f;
+  border: 1px solid #e9b743;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+#whatsappNumbers.show {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#whatsappNumbers a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  #whatsappNumbers {
+    width: min(280px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    left: 0;
+    right: auto;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  #whatsappNumbers {
+    position: fixed;
+    top: auto;
+    bottom: 20px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  #whatsappNumbers a {
+    min-height: 50px;
+    font-size: 14px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 360px) {
+  #whatsappNumbers {
+    left: 8px;
+    right: 8px;
+    padding: 10px;
+  }
+
+  #whatsappNumbers a {
+    font-size: 12px;
+  }
+}
