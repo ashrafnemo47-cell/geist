@@ -1,15 +1,39 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#061329">
-    <meta name="description" content="Explore Egypt's governorates, discover its most beautiful tourist attractions, and book your trip with PHARAOH EGYPT.">
-    <title>PHARAOH EGYPT | Egypt Tourist Map</title>
+
+    <!-- SEO -->
+    <title>Egypt Tourist Map | Explore 27 Governorates - PHARAOH EGYPT</title>
+
+    <meta name="description" content="Explore Egypt with PHARAOH EGYPT. Discover all 27 Egyptian governorates, famous tourist attractions, ancient temples, beaches, historical landmarks and plan your next trip.">
+
+    <meta name="keywords" content="Egypt, Egypt tourist map, Egypt tourism, Egyptian governorates, Egypt attractions, Cairo, Giza, Luxor, Aswan, Hurghada, Sharm El Sheikh, PHARAOH EGYPT">
+
+    <meta name="author" content="PHARAOH EGYPT">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="googlebot" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Egypt Tourist Map | PHARAOH EGYPT">
+    <meta property="og:description" content="Discover Egypt's 27 governorates, explore world-famous attractions and plan your Egyptian adventure.">
+    <meta property="og:site_name" content="PHARAOH EGYPT">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Egypt Tourist Map | PHARAOH EGYPT">
+    <meta name="twitter:description" content="Explore Egypt's governorates and discover its most famous tourist attractions.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <style>
@@ -50,8 +74,6 @@
                 var(--navy);
             background-attachment: fixed;
             transition: background 0.35s, color 0.35s;
-            top: 0 !important;
-            margin-top: 0 !important;
         }
 
         body.light-mode {
@@ -72,6 +94,10 @@
 
         button, a {
             -webkit-tap-highlight-color: transparent;
+        }
+
+        a {
+            color: inherit;
         }
 
         header {
@@ -333,6 +359,7 @@
             padding: 23px;
             display: none;
             animation: show 0.4s ease;
+            scroll-margin-top: 20px;
         }
 
         .details.show {
@@ -462,6 +489,46 @@
             background: var(--gold);
         }
 
+        .seo-content {
+            width: 94%;
+            max-width: 1500px;
+            margin: 0 auto 35px;
+            padding: 25px;
+            line-height: 2;
+        }
+
+        .seo-content h2 {
+            color: var(--gold);
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .seo-content h3 {
+            color: var(--gold-light);
+            font-size: 16px;
+            margin: 18px 0 7px;
+        }
+
+        body.light-mode .seo-content h3 {
+            color: #89631c;
+        }
+
+        .seo-content p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .seo-content a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .seo-content a:hover {
+            text-decoration: underline;
+        }
+
         footer {
             text-align: center;
             padding: 25px 12px;
@@ -504,29 +571,6 @@
 
         body.light-mode header {
             background: rgba(255, 255, 255, 0.82);
-        }
-
-        /* Hide Google Translate elements */
-        .goog-te-banner-frame,
-        .goog-te-banner-frame.skiptranslate,
-        iframe.goog-te-banner-frame,
-        .goog-te-balloon-frame,
-        #goog-gt-tt,
-        .goog-tooltip,
-        .goog-tooltip:hover,
-        body > .skiptranslate {
-            display: none !important;
-            visibility: hidden !important;
-            height: 0 !important;
-        }
-
-        .datetime-widget,
-        .egypt-datetime,
-        .datetime-show-btn,
-        .datetime-hide-btn,
-        .clock-emblem,
-        .datetime-info {
-            display: none !important;
         }
 
         @media (max-width: 850px) {
@@ -580,7 +624,8 @@
                 height: 360px;
             }
 
-            .details {
+            .details,
+            .seo-content {
                 padding: 15px;
             }
 
@@ -596,6 +641,16 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
@@ -604,27 +659,30 @@
 <header>
     <div class="logo">𓂀 PHARAOH EGYPT</div>
 
-    <div class="header-actions">
+    <nav class="header-actions" aria-label="Main navigation">
         <a href="index.html" id="homeLink">⌂ Back to Website</a>
 
-        <button type="button" id="themeBtn">☀️ Day Mode</button>
+        <button type="button" id="themeBtn" aria-label="Change color theme">
+            ☀️ Day Mode
+        </button>
 
         <a href="index.html#booking" class="main-booking" id="headerBooking">
             ✦ Book Your Trip
         </a>
-    </div>
+    </nav>
 </header>
 
 <section class="hero">
     <small>DISCOVER EGYPT</small>
 
-    <h1 id="heroTitle">
+    <h1>
         Discover <span>Egypt</span> Through Its Map
     </h1>
 
-    <p id="heroDescription">
-        Choose a governorate to explore its cities, tourist attractions,
-        trips, and locations on the map.
+    <p>
+        Explore all 27 Egyptian governorates, discover famous cities,
+        ancient monuments, beautiful beaches and incredible tourist attractions.
+        Choose your destination and start planning your journey.
     </p>
 
     <div class="hero-line"></div>
@@ -633,65 +691,102 @@
 <main class="layout">
 
     <aside class="sidebar glass">
-        <h2 id="governoratesTitle">Egypt's 27 Governorates</h2>
+        <h2>Egypt's 27 Governorates</h2>
 
-        <p class="sidebar-subtitle" id="sidebarSubtitle">
+        <p class="sidebar-subtitle">
             Choose a governorate to explore its details.
         </p>
 
         <input
             id="search"
             type="search"
-            placeholder="Search governorates..."
+            placeholder="Search governorates or attractions..."
             autocomplete="off"
+            aria-label="Search governorates and attractions"
         >
 
-        <div id="governorates"></div>
+        <div id="governorates" aria-label="Governorate list"></div>
     </aside>
 
     <section class="map-section glass">
         <div class="map-top">
-            <div class="map-heading" id="mapHeading">
+            <div class="map-heading">
                 Interactive Map of Egypt
             </div>
 
-            <div class="map-hint" id="mapHint">
-                27 Governorates · Live Map
+            <div class="map-hint">
+                27 Governorates · Interactive Map
             </div>
         </div>
 
-        <div id="map"></div>
+        <div
+            id="map"
+            role="application"
+            aria-label="Interactive map of Egypt showing its governorates"
+        ></div>
 
-        <div class="map-note" id="mapNote">
-            Drag the map to move around. Use the mouse wheel to zoom in and out.
-            Click any marker to discover a governorate.
+        <div class="map-note">
+            Drag the map to explore Egypt. Use the mouse wheel or zoom controls
+            to move closer. Select any marker to discover a governorate.
         </div>
     </section>
 
 </main>
 
-<section class="details glass" id="details">
+<section class="details glass" id="details" aria-live="polite">
     <div class="details-top">
         <div>
             <h2 id="govName"></h2>
             <p id="govDescription"></p>
         </div>
 
-        <a id="governorateBooking" class="governorate-booking" href="#">
+        <a id="governorateBooking" class="governorate-booking" href="index.html#booking">
             ✦ Book a Trip to This Governorate
         </a>
     </div>
 
-    <h3 class="places-title" id="placesTitle">
+    <h3 class="places-title">
         Tourist Attractions and Places
     </h3>
 
     <div class="places" id="places"></div>
 </section>
 
+<!-- Search engine friendly page content -->
+<section class="seo-content glass">
+    <h2>Explore Egypt with PHARAOH EGYPT</h2>
+
+    <p>
+        Welcome to the PHARAOH EGYPT interactive tourist map.
+        Discover the beauty of Egypt through an interactive guide to all
+        27 governorates. From the ancient pyramids of Giza and the historic
+        streets of Cairo to the magnificent temples of Luxor and Aswan,
+        Egypt offers unforgettable experiences for every traveler.
+    </p>
+
+    <h3>Discover Egypt's Famous Tourist Destinations</h3>
+
+    <p>
+        Explore the Red Sea resorts of Hurghada and Marsa Alam, enjoy the
+        beaches of Sharm El Sheikh and Dahab, discover the natural beauty
+        of Siwa Oasis, and visit the historical attractions of Alexandria.
+        Every destination has its own unique history, culture and landscape.
+    </p>
+
+    <h3>Plan Your Trip Across Egypt</h3>
+
+    <p>
+        Use the interactive map to find governorates and tourist attractions.
+        Select a destination to view its information, explore its location
+        and continue to the booking page.
+        <a href="index.html#booking">Book your Egypt trip with PHARAOH EGYPT</a>
+        and start discovering the wonders of this remarkable country.
+    </p>
+</section>
+
 <footer>
     PHARAOH EGYPT © 2026 —
-    <span id="footerText">Discover the Beauty of Egypt</span>
+    <span>Discover the Beauty of Egypt</span>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -701,342 +796,316 @@
 
 /* =========================================
    EGYPT GOVERNORATES DATA
+   All names and content are in English.
 ========================================= */
 
 const governorates = [
     {
-        name: "القاهرة",
-        en: "Cairo",
+        name: "Cairo",
         lat: 30.0444,
         lng: 31.2357,
-        descriptionEn: "Egypt's capital, home to museums and historic cultural landmarks.",
+        description: "Egypt's capital, home to world-famous museums, ancient monuments and historic cultural landmarks.",
         places: [
-            ["قلعة صلاح الدين", "Salah El-Din Citadel"],
-            ["المتحف المصري", "The Egyptian Museum"],
-            ["خان الخليلي", "Khan El Khalili"],
-            ["شارع المعز", "Al-Muizz Street"]
+            "Salah El-Din Citadel",
+            "The Egyptian Museum",
+            "Khan El Khalili",
+            "Al-Muizz Street"
         ]
     },
     {
-        name: "الجيزة",
-        en: "Giza",
+        name: "Giza",
         lat: 29.987,
         lng: 31.2118,
-        descriptionEn: "Famous for the Pyramids and ancient Egyptian monuments.",
+        description: "Famous for the Great Pyramids, the Great Sphinx and some of the most important ancient Egyptian monuments.",
         places: [
-            ["أهرامات الجيزة", "Giza Pyramids"],
-            ["أبو الهول", "The Great Sphinx"],
-            ["سقارة", "Saqqara"],
-            ["دهشور", "Dahshur"]
+            "Giza Pyramids",
+            "The Great Sphinx",
+            "Saqqara",
+            "Dahshur"
         ]
     },
     {
-        name: "الإسكندرية",
-        en: "Alexandria",
+        name: "Alexandria",
         lat: 31.2001,
         lng: 29.9187,
-        descriptionEn: "A beautiful historic coastal city on the Mediterranean Sea.",
+        description: "A beautiful historic coastal city on the Mediterranean Sea, famous for its history, beaches and cultural attractions.",
         places: [
-            ["مكتبة الإسكندرية", "Bibliotheca Alexandrina"],
-            ["قلعة قايتباي", "Qaitbay Citadel"],
-            ["عمود السواري", "Pompey's Pillar"],
-            ["كورنيش الإسكندرية", "Alexandria Corniche"]
+            "Bibliotheca Alexandrina",
+            "Qaitbay Citadel",
+            "Pompey's Pillar",
+            "Alexandria Corniche"
         ]
     },
     {
-        name: "القليوبية",
-        en: "Qalyubia",
+        name: "Qalyubia",
         lat: 30.4667,
         lng: 31.1833,
-        descriptionEn: "Located in the Greater Nile Delta region.",
+        description: "Located in the Greater Nile Delta region and known for its gardens and historic water landmarks.",
         places: [
-            ["القناطر الخيرية", "El Qanater El Khayreya"],
-            ["حدائق القناطر", "Qanater Gardens"]
+            "El Qanater El Khayreya",
+            "Qanater Gardens"
         ]
     },
     {
-        name: "المنوفية",
-        en: "Monufia",
+        name: "Monufia",
         lat: 30.553,
         lng: 31.01,
-        descriptionEn: "A governorate in the heart of the Nile Delta.",
+        description: "A governorate in the heart of the Nile Delta, with historic towns and agricultural landscapes.",
         places: [
-            ["شبين الكوم", "Shebin El Kom"],
-            ["منوف", "Menouf"],
-            ["مدينة السادات", "Sadat City"]
+            "Shebin El Kom",
+            "Menouf",
+            "Sadat City"
         ]
     },
     {
-        name: "الغربية",
-        en: "Gharbia",
+        name: "Gharbia",
         lat: 30.7865,
         lng: 31.0004,
-        descriptionEn: "Home to historic cities and rural areas in the Delta.",
+        description: "A Nile Delta governorate home to historic cities, traditional markets and cultural landmarks.",
         places: [
-            ["طنطا", "Tanta"],
-            ["سمنود", "Samannoud"]
+            "Tanta",
+            "Samannoud"
         ]
     },
     {
-        name: "كفر الشيخ",
-        en: "Kafr El Sheikh",
+        name: "Kafr El Sheikh",
         lat: 31.1107,
         lng: 30.9388,
-        descriptionEn: "Known for coastal areas, lakes and natural landscapes.",
+        description: "Known for its coastal areas, lakes, fishing communities and natural landscapes.",
         places: [
-            ["بلطيم", "Baltim"],
-            ["بحيرة البرلس", "Burullus Lake"],
-            ["برج البرلس", "Borollos Tower"]
+            "Baltim",
+            "Burullus Lake",
+            "Borollos Tower"
         ]
     },
     {
-        name: "الدقهلية",
-        en: "Dakahlia",
+        name: "Dakahlia",
         lat: 31.0364,
         lng: 31.3807,
-        descriptionEn: "A governorate in the northeastern Nile Delta.",
+        description: "A governorate in the northeastern Nile Delta, with important cities and natural areas.",
         places: [
-            ["المنصورة", "Mansoura"],
-            ["بحيرة المنزلة", "Lake Manzala"]
+            "Mansoura",
+            "Lake Manzala"
         ]
     },
     {
-        name: "دمياط",
-        en: "Damietta",
+        name: "Damietta",
         lat: 31.4175,
         lng: 31.8144,
-        descriptionEn: "A coastal governorate known for its beaches and Nile location.",
+        description: "A coastal governorate known for its beaches, furniture industry and location near the Mediterranean Sea.",
         places: [
-            ["رأس البر", "Ras El Bar"],
-            ["دمياط الجديدة", "New Damietta"],
-            ["لسان رأس البر", "Ras El Bar Peninsula"]
+            "Ras El Bar",
+            "New Damietta",
+            "Ras El Bar Peninsula"
         ]
     },
     {
-        name: "الشرقية",
-        en: "Sharqia",
+        name: "Sharqia",
         lat: 30.5877,
         lng: 31.502,
-        descriptionEn: "Home to archaeological and historic sites in the eastern Delta.",
+        description: "Home to archaeological and historic sites in the eastern Nile Delta.",
         places: [
-            ["تل بسطة", "Tell Basta"],
-            ["صان الحجر", "San El Hagar"]
+            "Tell Basta",
+            "San El Hagar"
         ]
     },
     {
-        name: "بورسعيد",
-        en: "Port Said",
+        name: "Port Said",
         lat: 31.2653,
         lng: 32.3019,
-        descriptionEn: "A coastal city at the northern entrance of the Suez Canal.",
+        description: "A coastal city at the northern entrance of the Suez Canal, famous for its maritime history.",
         places: [
-            ["شاطئ بورسعيد", "Port Said Beach"],
-            ["متحف بورسعيد", "Port Said Museum"],
-            ["قناة السويس", "Suez Canal"]
+            "Port Said Beach",
+            "Port Said Museum",
+            "Suez Canal"
         ]
     },
     {
-        name: "الإسماعيلية",
-        en: "Ismailia",
+        name: "Ismailia",
         lat: 30.5965,
         lng: 32.2715,
-        descriptionEn: "A Suez Canal city with lakes and natural areas.",
+        description: "A beautiful Suez Canal city known for its lakes, gardens and peaceful atmosphere.",
         places: [
-            ["بحيرة التمساح", "Lake Timsah"],
-            ["حدائق الملاحة", "El Mallaha Gardens"],
-            ["قناة السويس", "Suez Canal"]
+            "Lake Timsah",
+            "El Mallaha Gardens",
+            "Suez Canal"
         ]
     },
     {
-        name: "السويس",
-        en: "Suez",
+        name: "Suez",
         lat: 29.9668,
         lng: 32.5498,
-        descriptionEn: "A coastal governorate at the southern entrance of the Suez Canal.",
+        description: "A coastal governorate at the southern entrance of the Suez Canal, with beaches and mountain landscapes.",
         places: [
-            ["العين السخنة", "Ain Sokhna"],
-            ["شاطئ السويس", "Suez Beach"],
-            ["جبل عتاقة", "Ataka Mountain"]
+            "Ain Sokhna",
+            "Suez Beach",
+            "Ataka Mountain"
         ]
     },
     {
-        name: "البحيرة",
-        en: "Beheira",
+        name: "Beheira",
         lat: 30.8481,
         lng: 30.3436,
-        descriptionEn: "A western Nile Delta governorate with historic towns and sites.",
+        description: "A western Nile Delta governorate with historic towns, monasteries and archaeological sites.",
         places: [
-            ["رشيد", "Rosetta"],
-            ["إدكو", "Edku"],
-            ["وادي النطرون", "Wadi El Natrun"],
-            ["دمنهور", "Damanhur"]
+            "Rosetta",
+            "Edku",
+            "Wadi El Natrun",
+            "Damanhur"
         ]
     },
     {
-        name: "شمال سيناء",
-        en: "North Sinai",
+        name: "North Sinai",
         lat: 31.1313,
         lng: 33.7984,
-        descriptionEn: "Features coastal and natural areas in the north of Sinai.",
+        description: "A governorate in northeastern Egypt featuring coastal landscapes and natural areas.",
         places: [
-            ["العريش", "El Arish"],
-            ["بحيرة البردويل", "Lake Bardawil"],
-            ["رفح", "Rafah"]
+            "El Arish",
+            "Lake Bardawil",
+            "Rafah"
         ]
     },
     {
-        name: "جنوب سيناء",
-        en: "South Sinai",
+        name: "South Sinai",
         lat: 28.438,
         lng: 33.625,
-        descriptionEn: "A popular destination for beaches, diving and mountains.",
+        description: "A popular destination for beaches, diving, mountains and unforgettable desert experiences.",
         places: [
-            ["شرم الشيخ", "Sharm El Sheikh"],
-            ["دهب", "Dahab"],
-            ["نويبع", "Nuweiba"],
-            ["طابا", "Taba"],
-            ["سانت كاترين", "Saint Catherine"]
+            "Sharm El Sheikh",
+            "Dahab",
+            "Nuweiba",
+            "Taba",
+            "Saint Catherine"
         ]
     },
     {
-        name: "البحر الأحمر",
-        en: "Red Sea",
+        name: "Red Sea",
         lat: 27.2579,
         lng: 33.8116,
-        descriptionEn: "One of Egypt's top destinations for sea tourism, diving and beaches.",
+        description: "One of Egypt's leading destinations for sea tourism, diving, coral reefs and beautiful beaches.",
         places: [
-            ["الغردقة", "Hurghada"],
-            ["الجونة", "El Gouna"],
-            ["سفاجا", "Safaga"],
-            ["القصير", "El Quseir"],
-            ["مرسى علم", "Marsa Alam"],
-            ["رأس غارب", "Ras Gharib"]
+            "Hurghada",
+            "El Gouna",
+            "Safaga",
+            "El Quseir",
+            "Marsa Alam",
+            "Ras Gharib"
         ]
     },
     {
-        name: "مطروح",
-        en: "Matrouh",
+        name: "Matrouh",
         lat: 31.3543,
         lng: 27.2373,
-        descriptionEn: "A coastal governorate with Mediterranean beaches and Siwa Oasis.",
+        description: "A coastal governorate famous for Mediterranean beaches, crystal-clear waters and Siwa Oasis.",
         places: [
-            ["مرسى مطروح", "Marsa Matrouh"],
-            ["العلمين", "El Alamein"],
-            ["سيوة", "Siwa Oasis"],
-            ["السلوم", "Sallum"],
-            ["سيدي عبد الرحمن", "Sidi Abdel Rahman"]
+            "Marsa Matrouh",
+            "El Alamein",
+            "Siwa Oasis",
+            "Sallum",
+            "Sidi Abdel Rahman"
         ]
     },
     {
-        name: "الفيوم",
-        en: "Fayoum",
+        name: "Fayoum",
         lat: 29.3084,
         lng: 30.8428,
-        descriptionEn: "Famous for its lakes, waterfalls and nature reserves.",
+        description: "Famous for its lakes, waterfalls, nature reserves and unique desert landscapes.",
         places: [
-            ["بحيرة قارون", "Lake Qarun"],
-            ["وادي الريان", "Wadi El Rayan"],
-            ["وادي الحيتان", "Wadi El Hitan"],
-            ["قرية تونس", "Tunis Village"]
+            "Lake Qarun",
+            "Wadi El Rayan",
+            "Wadi El Hitan",
+            "Tunis Village"
         ]
     },
     {
-        name: "بني سويف",
-        en: "Beni Suef",
+        name: "Beni Suef",
         lat: 29.0661,
         lng: 31.0994,
-        descriptionEn: "A governorate in northern Upper Egypt.",
+        description: "A governorate in northern Upper Egypt, known for its archaeological heritage and Nile landscapes.",
         places: [
-            ["هرم ميدوم", "Meidum Pyramid"],
-            ["نهر النيل", "The Nile River"]
+            "Meidum Pyramid",
+            "The Nile River"
         ]
     },
     {
-        name: "المنيا",
-        en: "Minya",
+        name: "Minya",
         lat: 28.1099,
         lng: 30.7503,
-        descriptionEn: "Home to important archaeological sites from ancient Egypt.",
+        description: "Home to important archaeological sites and ancient Egyptian history.",
         places: [
-            ["تل العمارنة", "Tell El Amarna"],
-            ["بني حسن", "Beni Hassan"],
-            ["تونا الجبل", "Tuna El Gabal"]
+            "Tell El Amarna",
+            "Beni Hassan",
+            "Tuna El Gabal"
         ]
     },
     {
-        name: "أسيوط",
-        en: "Assiut",
+        name: "Assiut",
         lat: 27.1783,
         lng: 31.1859,
-        descriptionEn: "A historic governorate in Upper Egypt.",
+        description: "A historic governorate in Upper Egypt with religious landmarks and cultural heritage.",
         places: [
-            ["دير المحرق", "Al Muharraq Monastery"],
-            ["القوصية", "El Qusiya"]
+            "Al Muharraq Monastery",
+            "El Qusiya"
         ]
     },
     {
-        name: "سوهاج",
-        en: "Sohag",
+        name: "Sohag",
         lat: 26.5591,
         lng: 31.6957,
-        descriptionEn: "Features archaeological, Coptic and historic landmarks.",
+        description: "A governorate featuring important archaeological, Coptic and historic landmarks.",
         places: [
-            ["أبيدوس", "Abydos"],
-            ["أخميم", "Akhmim"],
-            ["الدير الأبيض", "White Monastery"]
+            "Abydos",
+            "Akhmim",
+            "White Monastery"
         ]
     },
     {
-        name: "قنا",
-        en: "Qena",
+        name: "Qena",
         lat: 26.1551,
         lng: 32.716,
-        descriptionEn: "Home to important temples and archaeological sites in Upper Egypt.",
+        description: "Home to important temples and archaeological sites in Upper Egypt.",
         places: [
-            ["معبد دندرة", "Dendera Temple"],
-            ["قوص", "Qus"],
-            ["نقادة", "Naqada"]
+            "Dendera Temple",
+            "Qus",
+            "Naqada"
         ]
     },
     {
-        name: "الأقصر",
-        en: "Luxor",
+        name: "Luxor",
         lat: 25.6872,
         lng: 32.6396,
-        descriptionEn: "An open-air museum of world-famous temples and ancient tombs.",
+        description: "An open-air museum of world-famous ancient temples, royal tombs and extraordinary Egyptian history.",
         places: [
-            ["معبد الكرنك", "Karnak Temple"],
-            ["معبد الأقصر", "Luxor Temple"],
-            ["وادي الملوك", "Valley of the Kings"],
-            ["معبد حتشبسوت", "Hatshepsut Temple"],
-            ["البر الغربي", "West Bank"]
+            "Karnak Temple",
+            "Luxor Temple",
+            "Valley of the Kings",
+            "Hatshepsut Temple",
+            "West Bank"
         ]
     },
     {
-        name: "أسوان",
-        en: "Aswan",
+        name: "Aswan",
         lat: 24.0889,
         lng: 32.8998,
-        descriptionEn: "A Nile destination famous for temples, islands and Nubian culture.",
+        description: "A beautiful Nile destination famous for temples, islands, Nubian culture and peaceful river views.",
         places: [
-            ["معبد فيلة", "Philae Temple"],
-            ["السد العالي", "Aswan High Dam"],
-            ["جزيرة النباتات", "Kitchener's Island"],
-            ["معبد أبو سمبل", "Abu Simbel Temples"],
-            ["القرية النوبية", "Nubian Village"]
+            "Philae Temple",
+            "Aswan High Dam",
+            "Kitchener's Island",
+            "Abu Simbel Temples",
+            "Nubian Village"
         ]
     },
     {
-        name: "الوادي الجديد",
-        en: "New Valley",
+        name: "New Valley",
         lat: 25.439,
         lng: 30.5586,
-        descriptionEn: "Features oases, deserts and archaeological sites.",
+        description: "A vast governorate featuring desert landscapes, ancient oases and remarkable natural attractions.",
         places: [
-            ["واحة الخارجة", "Kharga Oasis"],
-            ["واحة الداخلة", "Dakhla Oasis"],
-            ["واحة الفرافرة", "Farafra Oasis"],
-            ["الصحراء البيضاء", "White Desert"]
+            "Kharga Oasis",
+            "Dakhla Oasis",
+            "Farafra Oasis",
+            "White Desert"
         ]
     }
 ];
@@ -1057,8 +1126,7 @@ let selectedGovernorate = null;
 
 /* =========================================
    BOOKING URL
-   Keep Arabic governorate values for compatibility
-   with the existing main booking form.
+   Sends English destination names.
 ========================================= */
 
 function createBookingUrl(governorate, attraction = "") {
@@ -1080,13 +1148,19 @@ function createBookingUrl(governorate, attraction = "") {
 function applyTheme(nextTheme, save = true) {
     theme = nextTheme === "light" ? "light" : "dark";
 
-    document.body.classList.toggle("light-mode", theme === "light");
+    document.body.classList.toggle(
+        "light-mode",
+        theme === "light"
+    );
 
     document.documentElement.style.colorScheme = theme;
 
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const metaTheme = document.querySelector(
+        'meta[name="theme-color"]'
+    );
 
-    metaTheme.content = theme === "dark" ? "#061329" : "#e9eff7";
+    metaTheme.content =
+        theme === "dark" ? "#061329" : "#e9eff7";
 
     $("#themeBtn").textContent =
         theme === "dark" ? "☀️ Day Mode" : "🌙 Night Mode";
@@ -1107,7 +1181,7 @@ $("#themeBtn").addEventListener("click", () => {
 });
 
 /* =========================================
-   RENDER GOVERNORATES IN ENGLISH
+   SEARCH AND RENDER GOVERNORATES
 ========================================= */
 
 function renderGovernorates() {
@@ -1116,7 +1190,13 @@ function renderGovernorates() {
     list.innerHTML = "";
 
     const filtered = governorates.filter((gov) => {
-        return gov.en.toLowerCase().includes(searchValue);
+        const searchableContent = [
+            gov.name,
+            gov.description,
+            ...gov.places
+        ].join(" ").toLowerCase();
+
+        return searchableContent.includes(searchValue);
     });
 
     if (!filtered.length) {
@@ -1134,6 +1214,7 @@ function renderGovernorates() {
     filtered.forEach((gov) => {
         const button = document.createElement("button");
 
+        button.type = "button";
         button.className = "gov-btn";
 
         if (selectedGovernorate === gov) {
@@ -1141,7 +1222,7 @@ function renderGovernorates() {
         }
 
         const name = document.createElement("span");
-        name.textContent = "📍 " + gov.en;
+        name.textContent = "📍 " + gov.name;
 
         const number = document.createElement("span");
         number.className = "gov-number";
@@ -1163,7 +1244,7 @@ function renderGovernorates() {
 search.addEventListener("input", renderGovernorates);
 
 /* =========================================
-   MAP
+   MAP INITIALIZATION
 ========================================= */
 
 const map = L.map("map", {
@@ -1174,10 +1255,14 @@ const map = L.map("map", {
     scrollWheelZoom: true
 });
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom: 19
-}).addTo(map);
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19
+    }
+).addTo(map);
 
 const markers = new Map();
 
@@ -1202,24 +1287,28 @@ const goldIcon = L.divIcon({
 ========================================= */
 
 function renderGovernorateDetails(gov, scroll = false) {
-    $("#govName").textContent = gov.en;
+    $("#govName").textContent = gov.name;
 
-    $("#govDescription").textContent = gov.descriptionEn;
+    $("#govDescription").textContent = gov.description;
 
-    $("#governorateBooking").href = createBookingUrl(gov.name);
+    $("#governorateBooking").href =
+        createBookingUrl(gov.name);
 
     placesContainer.innerHTML = "";
 
     gov.places.forEach((place) => {
         const card = document.createElement("article");
+
         card.className = "place";
 
         const title = document.createElement("h3");
-        title.textContent = place[1];
+
+        title.textContent = place;
 
         const description = document.createElement("p");
+
         description.textContent =
-            "Discover this tourist attraction and book your trip.";
+            `Discover ${place} in ${gov.name}, Egypt. Explore its location and plan your visit.`;
 
         const gpsLink = document.createElement("a");
 
@@ -1229,7 +1318,7 @@ function renderGovernorateDetails(gov, scroll = false) {
 
         gpsLink.href =
             "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(place[1] + " " + gov.en + " Egypt");
+            encodeURIComponent(place + " " + gov.name + " Egypt");
 
         gpsLink.textContent = "⌖ View Location";
 
@@ -1237,11 +1326,13 @@ function renderGovernorateDetails(gov, scroll = false) {
 
         bookingLink.className = "booking-link";
 
-        bookingLink.href = createBookingUrl(gov.name, place[0]);
+        bookingLink.href =
+            createBookingUrl(gov.name, place);
 
         bookingLink.textContent = "✦ Book This Trip";
 
         const actions = document.createElement("div");
+
         actions.className = "place-actions";
 
         actions.append(gpsLink, bookingLink);
@@ -1256,7 +1347,7 @@ function renderGovernorateDetails(gov, scroll = false) {
     document.querySelectorAll(".gov-btn").forEach((button) => {
         button.classList.toggle(
             "active",
-            button.textContent.includes(gov.en)
+            button.textContent.includes(gov.name)
         );
     });
 
@@ -1300,7 +1391,9 @@ governorates.forEach((gov) => {
         { icon: goldIcon }
     ).addTo(map);
 
-    marker.bindPopup("");
+    marker.bindPopup(
+        `<b>${gov.name}</b><br>Click to explore this governorate.`
+    );
 
     marker.on("click", () => {
         openGovernorate(gov);
@@ -1308,22 +1401,6 @@ governorates.forEach((gov) => {
 
     markers.set(gov.name, marker);
 });
-
-/* =========================================
-   UPDATE MAP POPUPS IN ENGLISH
-========================================= */
-
-function updateMarkerPopups() {
-    governorates.forEach((gov) => {
-        const marker = markers.get(gov.name);
-
-        if (!marker) return;
-
-        marker.setPopupContent(
-            `<b>${gov.en}</b><br>Click to explore this governorate.`
-        );
-    });
-}
 
 /* =========================================
    THEME SYNC BETWEEN PAGES
@@ -1336,7 +1413,10 @@ window.addEventListener("storage", (event) => {
 });
 
 window.addEventListener("pharaoh-theme-change", (event) => {
-    if (event.detail?.theme && event.detail.theme !== theme) {
+    if (
+        event.detail?.theme &&
+        event.detail.theme !== theme
+    ) {
         applyTheme(event.detail.theme, false);
     }
 });
@@ -1352,11 +1432,17 @@ applyTheme(theme, false);
 
 renderGovernorates();
 
-updateMarkerPopups();
-
 setTimeout(() => {
     map.invalidateSize();
 }, 300);
+
+/* =========================================
+   CHECK GOVERNORATE COUNT
+========================================= */
+
+console.info(
+    `PHARAOH EGYPT: ${governorates.length} governorates loaded.`
+);
 </script>
 
 </body>
