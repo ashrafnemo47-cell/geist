@@ -4822,122 +4822,6 @@ nav a {
 }
 
 /* =====================================
-   WHATSAPP RESPONSIVE - ALL SCREENS
-===================================== */
-
-.contact-menu-wrapper {
-  position: relative;
-}
-
-#contactMenu {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-#showWhatsApp {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  cursor: pointer;
-}
-
-/* قائمة أرقام واتساب */
-#whatsappNumbers {
-  display: none;
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  width: 280px;
-  max-width: min(90vw, 340px);
-  box-sizing: border-box;
-  z-index: 99999;
-  padding: 12px;
-  border-radius: 16px;
-  background: rgba(5, 18, 40, 0.97);
-  border: 1px solid rgba(233, 183, 67, 0.45);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-  overflow-wrap: anywhere;
-}
-
-/* إظهار القائمة */
-#whatsappNumbers.show {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* أزرار الأرقام */
-#whatsappNumbers a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 45px;
-  padding: 10px 12px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  text-decoration: none;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
-  transition: 0.25s ease;
-}
-
-#whatsappNumbers a:hover {
-  background: rgba(233, 183, 67, 0.2);
-  transform: translateY(-2px);
-}
-
-/* الكمبيوتر */
-@media (min-width: 769px) {
-  #whatsappNumbers {
-    left: 0;
-    right: auto;
-    width: 290px;
-  }
-}
-
-/* الموبايل */
-@media (max-width: 768px) {
-  .contact-menu-wrapper,
-  #contactMenu {
-    max-width: 100%;
-  }
-
-  #whatsappNumbers {
-    position: absolute;
-    left: 0;
-    right: auto;
-    width: min(290px, calc(100vw - 30px));
-    max-width: calc(100vw - 30px);
-    padding: 10px;
-  }
-
-  #whatsappNumbers a {
-    min-height: 48px;
-    font-size: 13px;
-  }
-}
-
-/* الشاشات الصغيرة جدًا */
-@media (max-width: 380px) {
-  #whatsappNumbers {
-    width: calc(100vw - 30px);
-    max-width: calc(100vw - 30px);
-  }
-
-  #whatsappNumbers a {
-    font-size: 12px;
-    padding: 9px;
-  }
-}
-
-/* =====================================
    WHATSAPP MENU - FULL RESPONSIVE FIX
 ===================================== */
 
@@ -5028,5 +4912,116 @@ nav a {
 
   #whatsappNumbers a {
     font-size: 12px;
+  }
+}
+
+/* =====================================
+   PHARAOH EGYPT - ROYAL 3D BRAND TITLE
+   Lightweight | Responsive | Premium
+===================================== */
+
+.pharaoh-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(7px, 1.5vw, 15px);
+
+  width: 100%;
+  margin: 0;
+  padding: 12px 8px;
+
+  font-family: "Cinzel", "Georgia", serif;
+  font-size: clamp(30px, 5.5vw, 76px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: clamp(1px, 0.5vw, 6px);
+  text-align: center;
+  text-transform: uppercase;
+
+  color: #f5d77b;
+
+  text-shadow:
+    0 2px 0 #9b6b17,
+    0 4px 0 #76500e,
+    0 7px 15px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(233, 183, 67, 0.22);
+}
+
+/* PHARAOH */
+.pharaoh-title span {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #fff5c9 0%,
+    #f8d978 25%,
+    #dca52e 55%,
+    #fff0a5 75%,
+    #a66d12 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
+}
+
+/* EGYPT */
+.pharaoh-title em {
+  display: inline-block;
+  font-style: normal;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffe9a0 25%,
+    #e9b743 55%,
+    #b77b19 80%,
+    #fff0b5 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: none;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.4));
+}
+
+/* DESKTOP */
+@media (min-width: 769px) {
+  .pharaoh-title {
+    gap: 18px;
+    letter-spacing: 5px;
+  }
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .pharaoh-title {
+    font-size: clamp(27px, 7vw, 45px);
+    letter-spacing: 2px;
+    gap: 8px;
+    padding: 10px 5px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .pharaoh-title {
+    font-size: clamp(23px, 7.5vw, 34px);
+    letter-spacing: 1.5px;
+    gap: 6px;
+    padding: 8px 3px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 350px) {
+  .pharaoh-title {
+    font-size: 22px;
+    letter-spacing: 1px;
+    gap: 5px;
   }
 }
